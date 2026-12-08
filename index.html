@@ -82,6 +82,46 @@
     }
 
     /* ==========================================================================
+       1b. LOADING SCREEN (WHITE + LOGO, SOFT FADE 3-4s)
+       ========================================================================== */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 1.1s var(--ease-architectural), visibility 1.1s;
+      will-change: opacity;
+    }
+
+    .loading-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-logo {
+      width: clamp(180px, 26vw, 360px);
+      height: auto;
+      display: block;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: logoFadeIn 1.2s var(--ease-architectural) forwards;
+      animation-delay: 0.25s;
+    }
+
+    @keyframes logoFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
        3. LAYOUT CONTAINER & COHESIVE TWO-COLUMN ARCHITECTURAL GRID
        ========================================================================== */
     .container {
@@ -105,7 +145,7 @@
       grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
       column-gap: clamp(2.5rem, 6vw, 6.5rem);
       row-gap: 2.25rem;
-      align-items: start;
+      align-items: center;
     }
 
     .section-head {
@@ -121,15 +161,6 @@
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--text-charcoal);
-    }
-
-    .heading-rule {
-      width: 44px;
-      height: 2px;
-      background-color: var(--accent-brown);
-      margin-top: 1.15rem;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     /* ==========================================================================
@@ -185,7 +216,7 @@
       text-transform: uppercase;
       color: var(--text-charcoal);
       padding: 0.4rem 0;
-      transition: color 0.3s var(--ease-architectural);
+      transition: color 0.3s var(--ease-architectural), font-weight 0.2s var(--ease-architectural);
     }
 
     .nav-link::after {
@@ -204,9 +235,6 @@
     .nav-link:hover,
     .nav-link.is-active {
       color: var(--accent-brown);
-    }
-
-    .nav-link.is-active {
       font-weight: 700;
     }
 
@@ -444,7 +472,7 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       column-gap: clamp(2.5rem, 5.5vw, 5.5rem);
       row-gap: 3rem;
-      align-items: start;
+      align-items: center;
     }
 
     .contact-list {
@@ -491,13 +519,16 @@
       color: var(--accent-brown);
     }
 
-    /* Embedded Google Map Frame */
+    /* Embedded Google Map Frame (Clickable -> opens Google Maps) */
     .map-frame {
+      display: block;
       width: 100%;
       height: 380px;
       border: 1px solid var(--border-hairline);
       background-color: var(--bg-canvas);
       overflow: hidden;
+      position: relative;
+      cursor: pointer;
     }
 
     .map-frame iframe {
@@ -507,6 +538,7 @@
       border: 0;
       filter: grayscale(65%) sepia(18%) contrast(96%);
       transition: filter 0.55s var(--ease-architectural);
+      pointer-events: none;
     }
 
     .map-frame:hover iframe,
@@ -619,6 +651,17 @@
 <body id="top">
 
   <!-- ========================================================================
+       LOADING SCREEN (WHITE + LOGO, SOFT FADE 3-4s)
+       ======================================================================== -->
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+    <img
+      src="ntaloslogo2.jpg"
+      alt="ΕΠΙΠΛΟ ΝΤΑΛΟΣ"
+      class="loading-logo"
+    />
+  </div>
+
+  <!-- ========================================================================
        FIXED TOP HEADER BAR (72px)
        ======================================================================== -->
   <header class="site-header" role="banner">
@@ -695,7 +738,6 @@
       <div class="container arch-grid arch-reveal">
         <div class="section-head">
           <h2 id="heading-who" class="section-heading">Ποιοι Είμαστε</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
         </div>
 
         <div>
@@ -711,7 +753,6 @@
       <div class="container arch-grid arch-reveal">
         <div class="section-head">
           <h2 id="heading-works" class="section-heading">Έργα</h2>
-          <div class="heading-rule" aria-hidden="true"></div>
         </div>
 
         <div class="works-canvas" aria-hidden="true"></div>
@@ -724,7 +765,6 @@
         <div>
           <div class="section-head">
             <h2 id="heading-contact" class="section-heading">Επικοινωνία</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
           </div>
 
           <div class="contact-list">
@@ -778,14 +818,20 @@
           </div>
         </div>
 
-        <div class="map-frame">
+        <a
+          class="map-frame"
+          href="https://www.google.com/maps/place/%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82/@40.5540298,22.9987244,17z"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Άνοιγμα τοποθεσίας Έπιπλο Νταλός στο Google Maps"
+        >
           <iframe
             title="Χάρτης τοποθεσίας Έπιπλο Νταλός"
-            src="https://www.google.com/maps?q=40.5540258,23.0012993&z=16&output=embed"
+            src="https://www.google.com/maps?q=%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82+%CE%95%CF%80%CE%B1%CE%BD%CE%BF%CE%BC%CE%AE&z=17&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -802,11 +848,28 @@
   </footer>
 
   <!-- ========================================================================
-       LIGHTWEIGHT INTERACTION & SCROLL-SPY SCRIPT
+       LIGHTWEIGHT INTERACTION & SYNCED SCROLL-SPY SCRIPT
        ======================================================================== -->
   <script>
     (function () {
       'use strict';
+
+      /* --------------------------------------------------------------
+         LOADING SCREEN (soft fade after ~3.5s)
+         -------------------------------------------------------------- */
+      var loadingScreen = document.getElementById('loadingScreen');
+
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (!loadingScreen) return;
+          loadingScreen.classList.add('is-hidden');
+          setTimeout(function () {
+            if (loadingScreen && loadingScreen.parentNode) {
+              loadingScreen.parentNode.removeChild(loadingScreen);
+            }
+          }, 1200);
+        }, 3500);
+      });
 
       var burgerBtn = document.getElementById('burgerBtn');
       var mobileOverlay = document.getElementById('mobileOverlay');
@@ -842,6 +905,64 @@
         }
       });
 
+      /* --------------------------------------------------------------
+         SCROLL SPY (synchronized both scroll directions)
+         -------------------------------------------------------------- */
+      var anchorOffset = 0;
+
+      function updateAnchorOffset() {
+        anchorOffset = window.innerHeight * 0.3;
+      }
+
+      function setActiveLink(sectionId) {
+        desktopLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + sectionId);
+        });
+        mobileLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + sectionId);
+        });
+      }
+
+      function updateActiveSection() {
+        if (!sections.length) return;
+
+        var current = null;
+        var minDistance = Infinity;
+
+        sections.forEach(function (section) {
+          var rect = section.getBoundingClientRect();
+          var distance = Math.abs(rect.top - anchorOffset);
+
+          if (distance < minDistance) {
+            minDistance = distance;
+            current = section;
+          }
+        });
+
+        if (current) {
+          setActiveLink(current.id);
+        }
+      }
+
+      var ticking = false;
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateActiveSection();
+          ticking = false;
+        });
+      }
+
+      updateAnchorOffset();
+      updateActiveSection();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateAnchorOffset, { passive: true });
+
+      /* --------------------------------------------------------------
+         SMOOTH SCROLL LINKS
+         -------------------------------------------------------------- */
       scrollLinks.forEach(function (link) {
         link.addEventListener('click', function (event) {
           var href = link.getAttribute('href');
@@ -868,34 +989,10 @@
         });
       });
 
-      function setActiveLink(sectionId) {
-        desktopLinks.forEach(function (link) {
-          link.classList.toggle('is-active', link.getAttribute('href') === '#' + sectionId);
-        });
-        mobileLinks.forEach(function (link) {
-          link.classList.toggle('is-active', link.getAttribute('href') === '#' + sectionId);
-        });
-      }
-
+      /* --------------------------------------------------------------
+         REVEAL ANIMATION
+         -------------------------------------------------------------- */
       if ('IntersectionObserver' in window) {
-        var spyObserver = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                setActiveLink(entry.target.id);
-              }
-            });
-          },
-          {
-            rootMargin: '-25% 0px -55% 0px',
-            threshold: 0
-          }
-        );
-
-        sections.forEach(function (section) {
-          spyObserver.observe(section);
-        });
-
         var motionObserver = new IntersectionObserver(
           function (entries, observer) {
             entries.forEach(function (entry) {
