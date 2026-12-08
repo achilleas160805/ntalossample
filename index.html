@@ -88,6 +88,7 @@
 
     /* ==========================================================================
        1b. LOADING SCREEN (BROWN + LOGO + BEIGE PROGRESS LINE, FADE 3-4s)
+       Logo appears instantly, smaller size, no intro animation.
        ========================================================================== */
     .loading-screen {
       position: fixed;
@@ -97,7 +98,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(1.75rem, 4vw, 2.75rem);
+      gap: clamp(1.5rem, 3vw, 2.25rem);
       background-color: var(--accent-brown);
       opacity: 1;
       visibility: visible;
@@ -112,20 +113,11 @@
     }
 
     .loading-logo {
-      width: clamp(160px, 24vw, 320px);
+      width: clamp(130px, 18vw, 240px);
       height: auto;
       display: block;
-      opacity: 0;
-      transform: translateY(8px);
-      animation: logoFadeIn 1.2s var(--ease-architectural) forwards;
-      animation-delay: 0.2s;
-    }
-
-    @keyframes logoFadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      opacity: 1;
+      transform: none;
     }
 
     /* Beige progress line */
@@ -145,7 +137,6 @@
       width: 0%;
       background-color: var(--bg-beige);
       animation: loadingFill 3.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      animation-delay: 0.2s;
     }
 
     @keyframes loadingFill {
@@ -895,21 +886,24 @@
 
       /* --------------------------------------------------------------
          LOADING SCREEN (brown + logo + beige progress line)
-         Soft fade after ~3.5s, synced with the 3.4s bar animation
+         Logo appears instantly. Soft fade after ~3.5s, synced with
+         the 3.4s bar animation.
          -------------------------------------------------------------- */
       var loadingScreen = document.getElementById('loadingScreen');
 
-      window.addEventListener('load', function () {
+      function hideLoadingScreen() {
+        if (!loadingScreen) return;
+        loadingScreen.classList.add('is-hidden');
         setTimeout(function () {
-          if (!loadingScreen) return;
-          loadingScreen.classList.add('is-hidden');
-          setTimeout(function () {
-            if (loadingScreen && loadingScreen.parentNode) {
-              loadingScreen.parentNode.removeChild(loadingScreen);
-            }
-          }, 1200);
-        }, 3500);
-      });
+          if (loadingScreen && loadingScreen.parentNode) {
+            loadingScreen.parentNode.removeChild(loadingScreen);
+          }
+        }, 1200);
+      }
+
+      /* Start the hide timer immediately (not waiting for window load),
+         so it doesn't feel like it "sticks". */
+      setTimeout(hideLoadingScreen, 3500);
 
       var burgerBtn = document.getElementById('burgerBtn');
       var mobileOverlay = document.getElementById('mobileOverlay');
