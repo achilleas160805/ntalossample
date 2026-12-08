@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ΕΠΙΠΛΟ ΝΤΑΛΟΣ</title>
 
-  <!-- Google Font: Geologica (300, 400, 600, 700) -->
+  <!-- Google Font: Geologica (300, 400, 500, 600, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
@@ -16,20 +16,21 @@
        ========================================================================== */
     :root {
       --bg-white: #FAF8F5;
-      --bg-beige: #F1ECE4;
+      --bg-beige: #F0EBE1;
+      --bg-canvas: #F5F1EA;
       --accent-brown: #5A4232;
-      --text-charcoal: #171615;
-      --border-hairline: #DDD5C8;
+      --text-charcoal: #161514;
+      --border-hairline: #DCD4C6;
 
       --font-main: 'Geologica', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
-      --header-height: 76px;
+      --header-height: 72px;
       --gutter: clamp(1.5rem, 5vw, 5rem);
       --max-width: 1320px;
     }
 
     /* ==========================================================================
-       2. RESET & BASE TYPOGRAPHY
+       2. RESET & BASE RULES (ZERO BORDER-RADIUS, ZERO SHADOWS)
        ========================================================================== */
     *,
     *::before,
@@ -37,6 +38,8 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border-radius: 0px !important;
+      box-shadow: none !important;
     }
 
     html {
@@ -79,7 +82,7 @@
     }
 
     /* ==========================================================================
-       3. LAYOUT CONTAINER & STRICT TWO-COLUMN GRID
+       3. LAYOUT CONTAINER & COHESIVE TWO-COLUMN ARCHITECTURAL GRID
        ========================================================================== */
     .container {
       width: 100%;
@@ -91,30 +94,43 @@
     }
 
     .arch-section {
-      padding-top: clamp(5rem, 11vw, 9.5rem);
-      padding-bottom: clamp(5rem, 11vw, 9.5rem);
+      padding-top: clamp(4.75rem, 9.5vw, 8.5rem);
+      padding-bottom: clamp(4.75rem, 9.5vw, 8.5rem);
       border-bottom: 1px solid var(--border-hairline);
       scroll-margin-top: var(--header-height);
     }
 
     .arch-grid {
       display: grid;
-      grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
       column-gap: clamp(2.5rem, 6vw, 6.5rem);
-      row-gap: 2rem;
+      row-gap: 2.25rem;
       align-items: start;
     }
 
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
     .section-heading {
-      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-size: clamp(1.75rem, 3.1vw, 2.65rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--text-charcoal);
     }
 
+    .heading-rule {
+      width: 44px;
+      height: 2px;
+      background-color: var(--accent-brown);
+      margin-top: 1.15rem;
+    }
+
     /* ==========================================================================
-       4. FIXED TOP HEADER BAR (76px)
+       4. FIXED MINIMAL HEADER BAR (72px)
        ========================================================================== */
     .site-header {
       position: fixed;
@@ -123,7 +139,7 @@
       right: 0;
       z-index: 1000;
       height: var(--header-height);
-      background-color: rgba(250, 248, 245, 0.9);
+      background-color: rgba(250, 248, 245, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
@@ -150,21 +166,22 @@
       color: var(--accent-brown);
     }
 
-    /* Center Desktop Navigation */
+    /* Desktop Center Navigation */
     .desktop-nav {
       justify-self: center;
       display: flex;
       align-items: center;
-      gap: clamp(1.75rem, 3vw, 3rem);
+      gap: clamp(1.75rem, 3vw, 2.75rem);
     }
 
     .nav-link {
       position: relative;
-      font-size: 0.88rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--text-charcoal);
-      padding: 0.35rem 0;
+      padding: 0.4rem 0;
       transition: color 0.3s var(--ease-architectural);
     }
 
@@ -174,7 +191,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1px;
+      height: 1.5px;
       background-color: var(--accent-brown);
       transform: scaleX(0);
       transform-origin: left center;
@@ -187,7 +204,7 @@
     }
 
     .nav-link.is-active {
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nav-link:hover::after,
@@ -195,7 +212,7 @@
       transform: scaleX(1);
     }
 
-    /* Right Desktop Phone (Appearance 1 of 2) */
+    /* Desktop Far Right Phone (Appearance 1 of 2) */
     .header-right {
       justify-self: end;
       display: flex;
@@ -204,8 +221,8 @@
 
     .header-phone {
       font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--text-charcoal);
       transition: color 0.3s var(--ease-architectural);
     }
@@ -214,7 +231,7 @@
       color: var(--accent-brown);
     }
 
-    /* Mobile 3-Line CSS Burger Button */
+    /* Mobile 3-Line CSS Hamburger Button (< 860px) */
     .burger-btn {
       display: none;
       width: 44px;
@@ -239,7 +256,7 @@
       width: 100%;
       height: 1.5px;
       background-color: var(--text-charcoal);
-      transition: transform 0.35s var(--ease-architectural), opacity 0.25s ease;
+      transition: transform 0.38s var(--ease-architectural), opacity 0.25s ease;
     }
 
     .burger-lines span:nth-child(1) {
@@ -267,7 +284,7 @@
     }
 
     /* ==========================================================================
-       5. MOBILE FULL-SCREEN OVERLAY MENU (< 860px)
+       5. MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU (< 860px)
        ========================================================================== */
     .mobile-overlay {
       position: fixed;
@@ -280,16 +297,12 @@
       padding: calc(var(--header-height) + 2rem) var(--gutter) 3rem;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-8px);
-      transition: opacity 0.35s var(--ease-architectural),
-                  transform 0.35s var(--ease-architectural),
-                  visibility 0.35s;
+      transition: opacity 0.35s var(--ease-architectural), visibility 0.35s;
     }
 
     .mobile-overlay.is-open {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
     }
 
     .mobile-nav-list {
@@ -300,12 +313,32 @@
 
     .mobile-nav-item {
       border-bottom: 1px solid var(--border-hairline);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s var(--ease-architectural), transform 0.4s var(--ease-architectural);
+    }
+
+    .mobile-overlay.is-open .mobile-nav-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(1) {
+      transition-delay: 0.06s;
+    }
+
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(2) {
+      transition-delay: 0.12s;
+    }
+
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(3) {
+      transition-delay: 0.18s;
     }
 
     .mobile-nav-link {
       display: block;
-      padding: 1.4rem 0;
-      font-size: 1.75rem;
+      padding: 1.45rem 0;
+      font-size: 1.8rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--text-charcoal);
@@ -315,42 +348,38 @@
     .mobile-nav-link:hover,
     .mobile-nav-link.is-active {
       color: var(--accent-brown);
-      transform: translateX(6px);
-    }
-
-    .mobile-phone-wrap {
-      margin-top: 2.5rem;
-    }
-
-    .mobile-phone-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-brown);
-      margin-bottom: 0.45rem;
-    }
-
-    .mobile-phone-link {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-charcoal);
+      transform: translateX(8px);
     }
 
     /* ==========================================================================
-       6. HERO OPENING SECTION
+       6. OPENING / HERO SECTION (#top)
        ========================================================================== */
     .hero-section {
-      padding-top: calc(var(--header-height) + clamp(6rem, 15vw, 12rem));
-      padding-bottom: clamp(6rem, 14vw, 11rem);
+      min-height: 52vh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: calc(var(--header-height) + clamp(5rem, 11vw, 8.5rem));
+      padding-bottom: clamp(4rem, 8vw, 6.5rem);
       background-color: var(--bg-white);
       border-bottom: 1px solid var(--border-hairline);
     }
 
+    .hero-frame {
+      width: 100%;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: clamp(2rem, 4vw, 3.25rem);
+      display: grid;
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+      column-gap: clamp(2.5rem, 6vw, 6.5rem);
+      align-items: end;
+    }
+
+    .hero-title-wrap {
+      grid-column: 1 / -1;
+    }
+
     .hero-title {
-      font-size: clamp(2.6rem, 7.2vw, 6.4rem);
+      font-size: clamp(2.5rem, 6.8vw, 6rem);
       font-weight: 700;
       line-height: 1.02;
       letter-spacing: 0.08em;
@@ -359,25 +388,25 @@
     }
 
     .hero-rule {
-      width: clamp(72px, 11vw, 140px);
+      width: clamp(72px, 10vw, 132px);
       height: 2px;
       background-color: var(--accent-brown);
-      margin-top: clamp(2rem, 4vw, 3.25rem);
+      margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
     /* ==========================================================================
-       7. SECTION 1: ΠΟΙΟΙ ΕΙΜΑΣΤΕ
+       7. SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ (#poioi-eimaste)
        ========================================================================== */
     .section-who {
       background-color: var(--bg-beige);
     }
 
     .who-statement {
-      font-size: clamp(1.15rem, 1.95vw, 1.55rem);
+      font-size: clamp(1.15rem, 1.85vw, 1.5rem);
       font-weight: 300;
-      line-height: 1.8;
+      line-height: 1.85;
       color: var(--text-charcoal);
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     .who-statement strong {
@@ -386,35 +415,46 @@
     }
 
     /* ==========================================================================
-       8. SECTION 2: ΕΡΓΑ (SPACIOUS ARCHITECTURAL NEGATIVE SPACE)
+       8. SECTION 2 — ΕΡΓΑ (#erga) — INTENTIONAL ARCHITECTURAL GALLERY CANVAS
        ========================================================================== */
     .section-works {
       background-color: var(--bg-white);
     }
 
     .works-canvas {
-      min-height: clamp(260px, 34vw, 420px);
       width: 100%;
+      height: 260px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
     }
 
     /* ==========================================================================
-       9. SECTION 3: ΕΠΙΚΟΙΝΩΝΙΑ (HAIRLINE CONTACT ROWS, NO FORM)
+       9. SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ (#epikoinonia)
        ========================================================================== */
     .section-contact {
       background-color: var(--bg-beige);
       border-bottom: none;
     }
 
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      column-gap: clamp(2.5rem, 5.5vw, 5.5rem);
+      row-gap: 3rem;
+      align-items: start;
+    }
+
     .contact-list {
+      margin-top: 2.25rem;
       border-top: 1px solid var(--border-hairline);
     }
 
     .contact-row {
       display: grid;
-      grid-template-columns: minmax(120px, 180px) 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 1rem;
       align-items: baseline;
-      padding: 1.65rem 0;
+      padding: 1.25rem 0;
       border-bottom: 1px solid var(--border-hairline);
       transition: transform 0.35s var(--ease-architectural);
     }
@@ -424,17 +464,19 @@
     }
 
     .contact-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-brown);
     }
 
     .contact-value {
-      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
       font-weight: 400;
+      line-height: 1.55;
       color: var(--text-charcoal);
+      word-break: break-word;
     }
 
     .contact-value a {
@@ -446,26 +488,73 @@
       color: var(--accent-brown);
     }
 
+    /* Embedded Google Map Frame */
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(65%) sepia(18%) contrast(96%);
+      transition: filter 0.55s var(--ease-architectural);
+    }
+
+    .map-frame:hover iframe,
+    .map-frame:focus-within iframe {
+      filter: grayscale(0%) sepia(0%) contrast(100%);
+    }
+
     /* ==========================================================================
-       10. MINIMALIST FOOTER
+       10. MINIMAL DARK CHARCOAL FOOTER
        ========================================================================== */
     .site-footer {
-      background-color: var(--bg-white);
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 2.25rem;
-      padding-bottom: 2.25rem;
+      background-color: var(--text-charcoal);
+      color: var(--bg-white);
+      padding-top: 2.15rem;
+      padding-bottom: 2.15rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .footer-copy {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text-charcoal);
+      color: var(--bg-white);
+    }
+
+    .footer-top-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg-beige);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s var(--ease-architectural), border-color 0.3s var(--ease-architectural);
+    }
+
+    .footer-top-link:hover {
+      color: var(--bg-white);
+      border-bottom-color: var(--bg-white);
     }
 
     /* ==========================================================================
-       11. SUBTLE HARDWARE-ACCELERATED MOTION (ALWAYS VISIBLE)
+       11. NON-BLOCKING HARDWARE-ACCELERATED MOTION (ALWAYS VISIBLE)
        ========================================================================== */
     .arch-reveal {
       opacity: 1;
@@ -474,12 +563,19 @@
     }
 
     .arch-reveal.is-offset {
-      transform: translateY(14px);
+      transform: translateY(16px);
     }
 
     /* ==========================================================================
        12. RESPONSIVE BREAKPOINTS
        ========================================================================== */
+    @media (max-width: 960px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        row-gap: 2.75rem;
+      }
+    }
+
     @media (max-width: 859px) {
       .header-inner {
         display: flex;
@@ -496,6 +592,11 @@
         display: flex;
       }
 
+      .hero-section {
+        min-height: 44vh;
+      }
+
+      .hero-frame,
       .arch-grid {
         grid-template-columns: 1fr;
         row-gap: 1.75rem;
@@ -503,7 +604,11 @@
 
       .contact-row {
         grid-template-columns: 1fr;
-        gap: 0.45rem;
+        gap: 0.35rem;
+      }
+
+      .map-frame {
+        height: 320px;
       }
     }
   </style>
@@ -511,7 +616,7 @@
 <body id="top">
 
   <!-- ========================================================================
-       FIXED TOP BAR (76px)
+       FIXED TOP HEADER BAR (72px)
        ======================================================================== -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
@@ -525,9 +630,9 @@
 
       <div class="header-right">
         <!-- Phone Appearance 1 of 2 (Desktop Header) -->
-        <a href="tel:+302310000000" class="header-phone">+30 2310 000 000</a>
+        <a href="tel:+302392401271" class="header-phone">2392401271</a>
 
-        <!-- 3-Line CSS Burger Button (< 860px) -->
+        <!-- Mobile 3-Line CSS Hamburger Button (< 860px) -->
         <button
           type="button"
           class="burger-btn"
@@ -547,7 +652,7 @@
   </header>
 
   <!-- ========================================================================
-       MOBILE FULL-SCREEN OVERLAY MENU
+       MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU
        ======================================================================== -->
   <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
     <div class="container">
@@ -562,11 +667,6 @@
           <a href="#epikoinonia" class="mobile-nav-link" data-scroll>Επικοινωνία</a>
         </li>
       </ul>
-
-      <div class="mobile-phone-wrap">
-        <span class="mobile-phone-label">Τηλέφωνο</span>
-        <a href="tel:+302310000000" class="mobile-phone-link">+30 2310 000 000</a>
-      </div>
     </div>
   </div>
 
@@ -575,61 +675,113 @@
        ======================================================================== -->
   <main>
 
-    <!-- HERO OPENING -->
+    <!-- OPENING / HERO -->
     <section class="hero-section" aria-label="Εισαγωγή">
       <div class="container">
-        <h1 class="hero-title">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</h1>
-        <div class="hero-rule" aria-hidden="true"></div>
+        <div class="hero-frame">
+          <div class="hero-title-wrap">
+            <h1 class="hero-title">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</h1>
+            <div class="hero-rule" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 1: ΠΟΙΟΙ ΕΙΜΑΣΤΕ -->
+    <!-- SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ -->
     <section id="poioi-eimaste" class="arch-section section-who" aria-labelledby="heading-who">
       <div class="container arch-grid arch-reveal">
-        <h2 id="heading-who" class="section-heading">Ποιοι Είμαστε</h2>
+        <div class="section-head">
+          <h2 id="heading-who" class="section-heading">Ποιοι Είμαστε</h2>
+          <div class="heading-rule" aria-hidden="true"></div>
+        </div>
 
         <div>
           <p class="who-statement">
-            Η εταιρεία, με έδρα τα <strong>ανατολικά προάστια της Θεσσαλονίκης</strong>, είναι <strong>οικογενειακή</strong> και δίνει το παρόν στον χώρο του επίπλου από τη <strong>δεκαετία του 1960</strong>. Στόχος μας η χρήση <strong>εκλεκτών υλικών</strong> και η επιμέλεια που απαιτείται για ένα <strong>πολυτελές και καθαρό αποτέλεσμα</strong>.
+            Η εταιρεία, με έδρα τα <strong>ανατολικά προάστια της Θεσσαλονίκης</strong>, είναι <strong>οικογενειακή</strong> και δίνει το παρόν στον χώρο του επίπλου από τη <strong>δεκαετία του 1960</strong>. Στόχος μας η χρήση <strong>εκλεκτών υλικών</strong> και η <strong>επιμέλεια</strong> που απαιτείται για ένα <strong>πολυτελές και καθαρό αποτέλεσμα</strong>.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: ΕΡΓΑ -->
+    <!-- SECTION 2 — ΕΡΓΑ -->
     <section id="erga" class="arch-section section-works" aria-labelledby="heading-works">
       <div class="container arch-grid arch-reveal">
-        <h2 id="heading-works" class="section-heading">Έργα</h2>
+        <div class="section-head">
+          <h2 id="heading-works" class="section-heading">Έργα</h2>
+          <div class="heading-rule" aria-hidden="true"></div>
+        </div>
 
         <div class="works-canvas" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- SECTION 3: ΕΠΙΚΟΙΝΩΝΙΑ -->
+    <!-- SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ -->
     <section id="epikoinonia" class="arch-section section-contact" aria-labelledby="heading-contact">
-      <div class="container arch-grid arch-reveal">
-        <h2 id="heading-contact" class="section-heading">Επικοινωνία</h2>
-
-        <div class="contact-list">
-          <!-- Phone Appearance 2 of 2 (Contact Section) -->
-          <div class="contact-row">
-            <span class="contact-label">Τηλέφωνο</span>
-            <p class="contact-value">
-              <a href="tel:+302310000000">+30 2310 000 000</a>
-            </p>
+      <div class="container contact-grid arch-reveal">
+        <div>
+          <div class="section-head">
+            <h2 id="heading-contact" class="section-heading">Επικοινωνία</h2>
+            <div class="heading-rule" aria-hidden="true"></div>
           </div>
 
-          <div class="contact-row">
-            <span class="contact-label">Email</span>
-            <p class="contact-value">
-              <a href="mailto:info@epiplontalos.gr">info@epiplontalos.gr</a>
-            </p>
-          </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label">Διεύθυνση</span>
+              <p class="contact-value">
+                <a
+                  href="https://www.google.com/maps/place/%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82/@40.5540298,22.9987244,17z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>1ο χλμ. Επανομής - Νέας Ηράκλειας, Επανομή 575 00</strong>
+                </a>
+              </p>
+            </div>
 
-          <div class="contact-row">
-            <span class="contact-label">Έδρα</span>
-            <p class="contact-value">Ανατολικά Προάστια, Θεσσαλονίκη</p>
+            <!-- Phone Appearance 2 of 2 (Contact Section) -->
+            <div class="contact-row">
+              <span class="contact-label">Τηλέφωνο</span>
+              <p class="contact-value">
+                <a href="tel:+302392401271"><strong>2392401271</strong></a>
+              </p>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label">Κινητό</span>
+              <p class="contact-value">
+                <a href="tel:+306993986928"><strong>6993986928</strong></a>
+              </p>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label">E-mail</span>
+              <p class="contact-value">
+                <a href="mailto:epiplontalos@gmail.com"><strong>epiplontalos@gmail.com</strong></a>
+              </p>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-label">Facebook</span>
+              <p class="contact-value">
+                <a
+                  href="https://www.facebook.com/epiplontalos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <strong>facebook.com/epiplontalos</strong>
+                </a>
+              </p>
+            </div>
           </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Χάρτης τοποθεσίας Έπιπλο Νταλός"
+            src="https://www.google.com/maps?q=40.5540258,23.0012993&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
     </section>
@@ -637,16 +789,17 @@
   </main>
 
   <!-- ========================================================================
-       MINIMALIST FOOTER
+       MINIMAL DARK CHARCOAL FOOTER
        ======================================================================== -->
   <footer class="site-footer" role="contentinfo">
-    <div class="container">
+    <div class="container footer-inner">
       <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
+      <a href="#top" class="footer-top-link" data-scroll>Επιστροφή στην κορυφή</a>
     </div>
   </footer>
 
   <!-- ========================================================================
-       LIGHTWEIGHT INTERACTION SCRIPT
+       LIGHTWEIGHT INTERACTION & SCROLL-SPY SCRIPT
        ======================================================================== -->
   <script>
     (function () {
