@@ -129,21 +129,22 @@
       z-index: 10;
     }
 
+    /* 100dvh = 100% Δυναμικού Ύψους για να δουλεύει σωστά και στα κινητά (Chrome/Safari) */
     main {
       height: 100vh;
-      height: 100svh;
+      height: 100dvh; 
       overflow-y: auto;
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
-      scroll-padding-top: var(--header-height);
       scroll-padding-bottom: var(--footer-height);
       -webkit-overflow-scrolling: touch;
     }
 
+    /* Αφαιρέσαμε το κάτω border που δημιουργούσε την καφέ γραμμή σε όλο το μήκος */
     .snap-section {
-      min-height: calc(100vh - var(--header-height) - var(--footer-height));
-      min-height: calc(100svh - var(--header-height) - var(--footer-height));
+      min-height: calc(100vh - var(--header-height));
+      min-height: calc(100dvh - var(--header-height));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -151,11 +152,8 @@
       scroll-snap-stop: always;
       padding-top: clamp(2rem, 5vw, 4rem);
       padding-bottom: clamp(2rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--border-hairline);
       position: relative;
     }
-
-    .snap-section:last-of-type { border-bottom: none; }
 
     .arch-grid {
       display: grid;
@@ -378,7 +376,7 @@
       background-color: var(--bg-white);
       flex-direction: column;
       align-items: stretch;
-      justify-content: flex-end;
+      justify-content: flex-end; /* Στο κάτω μέρος */
       overflow: hidden;
     }
 
@@ -422,7 +420,6 @@
       text-align: center;
     }
 
-    /* FIX για κινητό: Το nowrap έσπαγε τη σελίδα. Το κάναμε responsive. */
     .hero-title {
       font-size: clamp(2rem, 7vw, 6rem);
       font-weight: 700;
@@ -440,13 +437,13 @@
     .typewriter-holder {
       visibility: hidden;
       display: block;
-      white-space: normal; /* Επιτρέπει το σπάσιμο γραμμής αν χρειαστεί */
+      white-space: normal;
     }
 
     .typewriter-text {
       position: absolute;
       top: 0; left: 0; right: 0;
-      white-space: normal; /* Επιτρέπει το σπάσιμο γραμμής */
+      white-space: normal;
       text-align: center;
     }
 
@@ -595,7 +592,7 @@
     }
 
     /* ==========================================================================
-       10. FOOTER
+       10. FOOTER (Μόνο στο τέλος)
        ========================================================================== */
     .site-footer {
       position: fixed;
@@ -663,7 +660,6 @@
     }
 
     @media (max-width: 859px) {
-      /* 1. Διόρθωση του Header για μικρές οθόνες */
       .header-inner {
         display: flex;
         justify-content: space-between;
@@ -671,54 +667,45 @@
       }
 
       .desktop-nav, .header-phone { display: none; }
-      
       .burger-btn { display: flex; }
 
-      /* 2. Διόρθωση του Hero */
+      /* Κρατάμε το hero στο κάτω μέρος (justify-content: flex-end) αντί για center */
       .hero-section {
-        justify-content: center; /* Το κεντράρουμε κατακόρυφα για να μην κόβεται */
-        padding-bottom: 2rem;
+        justify-content: flex-end; 
+        padding-bottom: 3rem; 
       }
 
       .hero-frame {
         padding-top: 1.5rem;
-        border-top: none; /* Αφαιρούμε τη γραμμή για να μην κόβει άσχημα */
+        border-top: none;
       }
 
       .hero-title {
-        font-size: clamp(1.8rem, 8vw, 2.5rem); /* Πιο μικρό για να χωράει */
-        letter-spacing: 0.04em; /* Λιγότερο space */
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        letter-spacing: 0.04em;
       }
 
-      /* 3. Διόρθωση των Sections & Grid */
       .arch-grid {
         grid-template-columns: 1fr;
         row-gap: 1.5rem;
-        text-align: center; /* Κεντράρουμε το κείμενο στο κινητό */
+        text-align: center;
       }
 
       .contact-row {
         grid-template-columns: 1fr;
         gap: 0.35rem;
-        text-align: center; /* Κεντράρουμε τις επαφές */
+        text-align: center;
       }
 
-      .contact-label {
-        margin-top: 0.5rem;
-      }
-
-      .map-link {
-        align-self: center; /* Κεντράρουμε το κουμπί του χάρτη */
-      }
+      .contact-label { margin-top: 0.5rem; }
+      .map-link { align-self: center; }
 
       .snap-section {
         padding-top: 1.5rem;
         padding-bottom: 1.5rem;
       }
 
-      .section-heading {
-        font-size: clamp(1.5rem, 5vw, 2rem);
-      }
+      .section-heading { font-size: clamp(1.5rem, 5vw, 2rem); }
     }
   </style>
 </head>
