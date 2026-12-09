@@ -579,6 +579,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      /* Εξασφαλίζει ομαλό rendering χωρίς τρεμόπαιγμα */
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
     }
 
     .works-slideshow img {
@@ -587,15 +591,18 @@
       width: 100%; height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+      /* Το transition είναι ρυθμισμένο να είναι πολύ ομαλό (1.5s) */
+      transition: opacity 1.5s ease-in-out, transform 8s linear;
       transform: scale(1);
+      will-change: opacity, transform; /* Βοηθάει την κάρτα γραφικών (GPU) */
     }
 
     .works-slideshow img.active {
       opacity: 1;
-      transform: scale(1.05);
+      transform: scale(1.08); /* Αργό, διακριτικό zoom κατά την εμφάνιση */
     }
 
+    /* Placeholder (Κρύβεται αυτόματα με JS) */
     .slideshow-placeholder {
       color: var(--bg-beige);
       text-align: center;
@@ -622,7 +629,7 @@
       gap: 1.25rem;
     }
 
-    /* ΝΕΟ: Modal για το Zoom της κάρτας */
+    /* Modal για το Zoom της κάρτας */
     .card-modal {
       position: fixed;
       inset: 0;
@@ -630,7 +637,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(22, 21, 20, 0.85); /* text-charcoal με διαφάνεια */
+      background-color: rgba(22, 21, 20, 0.85);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
@@ -739,12 +746,6 @@
 
     .service-card:hover .service-title {
       color: var(--accent-brown);
-    }
-
-    .service-desc {
-      font-size: 0.9rem;
-      color: #666;
-      line-height: 1.5;
     }
 
     /* ==========================================================================
@@ -958,12 +959,11 @@
               <br>Φωτογραφίες Έρχονται Σύντομα
             </div>
             
-            <!-- Εδώ θα μπουν οι εικόνες σου αργότερα -->
-            <!-- 
-            <img src="ergo1.jpg" alt="Έργο 1" class="active">
-            <img src="ergo2.jpg" alt="Έργο 2">
-            <img src="ergo3.jpg" alt="Έργο 3">
-            -->
+            <!-- Εικόνες Slideshow (Οι 4 φωτογραφίες σου) -->
+            <img src="ntalo1.jpg" alt="Έργο 1" class="active">
+            <img src="ntalo2.jpg" alt="Έργο 2">
+            <img src="ntalo3.jpg" alt="Έργο 3">
+            <img src="ntalo4.jpg" alt="Έργο 4">
           </div>
         </div>
 
@@ -1232,15 +1232,17 @@
       var images = slideshowContainer.querySelectorAll('img');
       
       if (images.length > 0) {
+        // Κρύβουμε το placeholder αφού βρήκαμε τις εικόνες
         document.getElementById('slideshowPlaceholder').style.display = 'none';
         var currentImg = 0;
         
         if (images.length > 1) {
+          // Αλλαγή εικόνας κάθε 5 δευτερόλεπτα (5000ms) για πιο χαλαρό ρυθμό
           setInterval(function() {
             images[currentImg].classList.remove('active');
             currentImg = (currentImg + 1) % images.length;
             images[currentImg].classList.add('active');
-          }, 4000);
+          }, 5000); 
         } else {
           images[0].classList.add('active');
         }
