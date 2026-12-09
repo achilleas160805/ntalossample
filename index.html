@@ -579,7 +579,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      /* Εξασφαλίζει ομαλό rendering χωρίς τρεμόπαιγμα */
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
       transform: translateZ(0);
@@ -590,16 +589,21 @@
       top: 0; left: 0;
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center; /* Default θέση */
       opacity: 0;
-      /* Το transition είναι ρυθμισμένο να είναι πολύ ομαλό (1.5s) */
       transition: opacity 1.5s ease-in-out, transform 8s linear;
       transform: scale(1);
-      will-change: opacity, transform; /* Βοηθάει την κάρτα γραφικών (GPU) */
+      will-change: opacity, transform;
+    }
+
+    /* Ειδική κλάση για την ntalo2.jpg ώστε να "κοιτάει" πιο ψηλά */
+    .works-slideshow img.pos-top {
+      object-position: center 20%; 
     }
 
     .works-slideshow img.active {
       opacity: 1;
-      transform: scale(1.08); /* Αργό, διακριτικό zoom κατά την εμφάνιση */
+      transform: scale(1.08);
     }
 
     /* Placeholder (Κρύβεται αυτόματα με JS) */
@@ -959,9 +963,10 @@
               <br>Φωτογραφίες Έρχονται Σύντομα
             </div>
             
-            <!-- Εικόνες Slideshow (Οι 4 φωτογραφίες σου) -->
+            <!-- Εικόνες Slideshow -->
+            <!-- Προσοχή: Στην 2η εικόνα προσθέσαμε την κλάση pos-top για να φαίνονται τα πάνω ντουλάπια -->
             <img src="ntalo1.jpg" alt="Έργο 1" class="active">
-            <img src="ntalo2.jpg" alt="Έργο 2">
+            <img src="ntalo2.jpg" alt="Έργο 2" class="pos-top">
             <img src="ntalo3.jpg" alt="Έργο 3">
             <img src="ntalo4.jpg" alt="Έργο 4">
           </div>
@@ -1232,12 +1237,10 @@
       var images = slideshowContainer.querySelectorAll('img');
       
       if (images.length > 0) {
-        // Κρύβουμε το placeholder αφού βρήκαμε τις εικόνες
         document.getElementById('slideshowPlaceholder').style.display = 'none';
         var currentImg = 0;
         
         if (images.length > 1) {
-          // Αλλαγή εικόνας κάθε 5 δευτερόλεπτα (5000ms) για πιο χαλαρό ρυθμό
           setInterval(function() {
             images[currentImg].classList.remove('active');
             currentImg = (currentImg + 1) % images.length;
@@ -1260,7 +1263,7 @@
         modalDesc.textContent = desc;
         cardModal.classList.add('is-open');
         cardModal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('menu-open'); // Σταματάει το scroll της σελίδας
+        document.body.classList.add('menu-open');
       }
 
       function closeCardModal() {
