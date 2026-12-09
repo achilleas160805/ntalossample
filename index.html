@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ΕΠΙΠΛΟ ΝΤΑΛΟΣ</title>
 
-  <!-- Favicon & Apple Touch Icon (logo as tab / bookmark icon) -->
+  <!-- Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/png" href="ntaloslogo1.png" />
   <link rel="shortcut icon" type="image/png" href="ntaloslogo1.png" />
   <link rel="apple-touch-icon" href="ntaloslogo1.png" />
 
-  <!-- Google Font: Geologica (300, 400, 500, 600, 700) -->
+  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & ARCHITECTURAL PALETTE
+       1. DESIGN TOKENS
        ========================================================================== */
     :root {
       --bg-white: #FAF8F5;
@@ -36,7 +36,7 @@
     }
 
     /* ==========================================================================
-       2. RESET & BASE RULES (ZERO BORDER-RADIUS, ZERO SHADOWS)
+       2. RESET & BASE
        ========================================================================== */
     *,
     *::before,
@@ -72,25 +72,12 @@
       overflow: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    ul {
-      list-style: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
 
     /* ==========================================================================
-       1b. LOADING SCREEN (SIMPLE & SMOOTH)
+       1b. LOADING SCREEN
        ========================================================================== */
     .loading-screen {
       position: fixed;
@@ -141,7 +128,7 @@
     }
 
     /* ==========================================================================
-       3. LAYOUT CONTAINER & SNAP SCROLL MAIN
+       3. LAYOUT & SNAP MAIN
        ========================================================================== */
     .container {
       width: 100%;
@@ -150,6 +137,8 @@
       margin-right: auto;
       padding-left: var(--gutter);
       padding-right: var(--gutter);
+      position: relative;
+      z-index: 10; /* Πάνω από το background του hero */
     }
 
     main {
@@ -178,9 +167,7 @@
       position: relative;
     }
 
-    .snap-section:last-of-type {
-      border-bottom: none;
-    }
+    .snap-section:last-of-type { border-bottom: none; }
 
     .arch-grid {
       display: grid;
@@ -207,7 +194,7 @@
     }
 
     /* ==========================================================================
-       4. FIXED MINIMAL HEADER BAR (72px)
+       4. HEADER
        ========================================================================== */
     .site-header {
       position: fixed;
@@ -239,9 +226,7 @@
       transition: color 0.3s var(--ease-architectural);
     }
 
-    .brand-link:hover {
-      color: var(--accent-brown);
-    }
+    .brand-link:hover { color: var(--accent-brown); }
 
     .desktop-nav {
       justify-self: center;
@@ -301,9 +286,7 @@
       white-space: nowrap;
     }
 
-    .header-phone:hover {
-      color: var(--accent-brown);
-    }
+    .header-phone:hover { color: var(--accent-brown); }
 
     .burger-btn {
       display: none;
@@ -347,7 +330,7 @@
     }
 
     /* ==========================================================================
-       5. MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU
+       5. MOBILE MENU
        ========================================================================== */
     .mobile-overlay {
       position: fixed;
@@ -407,22 +390,61 @@
     }
 
     /* ==========================================================================
-       6. HERO SECTION (#top) — FULLSCREEN + TYPEWRITER
+       6. HERO SECTION (BACKGROUND ZOOM + BLUR)
        ========================================================================== */
     .hero-section {
       background-color: var(--bg-white);
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Background Image Container */
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Actual image with zoom animation & blur */
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(4px) brightness(0.85); /* Θόλωμα + σκούρεμα για να φαίνονται τα γράμματα */
+      transform-origin: center center;
+      animation: subtleZoom 20s ease-in-out infinite alternate;
+    }
+
+    /* Το overlay για να εξασφαλίζει την αντίθεση */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(250,248,245,1) 0%, rgba(250,248,245,0.4) 40%, rgba(0,0,0,0.2) 100%);
+      z-index: 2;
+    }
+
+    /* Το smooth zoom animation (Hardware Accelerated) */
+    @keyframes subtleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.15); }
     }
 
     .hero-frame {
       width: 100%;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid rgba(220, 212, 198, 0.5); /* Πιο διακριτικό border πάνω από τη φωτο */
       padding-top: clamp(2rem, 4vw, 3.25rem);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
     }
 
     .hero-title {
@@ -435,19 +457,19 @@
       position: relative;
       white-space: nowrap;
       min-height: 1.02em;
+      display: inline-block;
+      text-shadow: 0 4px 12px rgba(255,255,255,0.7); /* Λάμψη πίσω από τα γράμματα */
     }
 
-    /* Invisible placeholder keeps the layout width reserved
-       so the title does not "jump" while typing. */
-    .typewriter-holder {
-      visibility: hidden;
-    }
+    .typewriter-holder { visibility: hidden; }
 
     .typewriter-text {
       position: absolute;
       top: 0;
       left: 0;
+      right: 0;
       white-space: nowrap;
+      text-align: center;
     }
 
     .hero-rule {
@@ -460,19 +482,18 @@
     .hero-tagline {
       margin-top: clamp(1.25rem, 2.5vw, 1.85rem);
       font-size: clamp(1rem, 1.5vw, 1.25rem);
-      font-weight: 400;
+      font-weight: 600; /* Λίγο πιο bold για να διαβάζεται */
       letter-spacing: 0.02em;
       color: var(--accent-brown);
       max-width: 48ch;
       min-height: 1.7em;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.8);
     }
 
     /* ==========================================================================
-       7. SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ
+       7. SECTIONS 1, 2, 3
        ========================================================================== */
-    .section-who {
-      background-color: var(--bg-beige);
-    }
+    .section-who { background-color: var(--bg-beige); }
 
     .who-statement {
       font-size: clamp(1.15rem, 1.85vw, 1.5rem);
@@ -487,12 +508,7 @@
       color: var(--accent-brown);
     }
 
-    /* ==========================================================================
-       8. SECTION 2 — ΕΡΓΑ
-       ========================================================================== */
-    .section-works {
-      background-color: var(--bg-white);
-    }
+    .section-works { background-color: var(--bg-white); }
 
     .works-canvas {
       width: 100%;
@@ -501,12 +517,7 @@
       border: 1px solid var(--border-hairline);
     }
 
-    /* ==========================================================================
-       9. SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ
-       ========================================================================== */
-    .section-contact {
-      background-color: var(--bg-beige);
-    }
+    .section-contact { background-color: var(--bg-beige); }
 
     .contact-grid {
       display: grid;
@@ -532,9 +543,7 @@
       transition: transform 0.35s var(--ease-architectural);
     }
 
-    .contact-row:hover {
-      transform: translateX(4px);
-    }
+    .contact-row:hover { transform: translateX(4px); }
 
     .contact-label {
       font-size: 0.75rem;
@@ -557,11 +566,8 @@
       transition: color 0.3s var(--ease-architectural);
     }
 
-    .contact-value a:hover {
-      color: var(--accent-brown);
-    }
+    .contact-value a:hover { color: var(--accent-brown); }
 
-    /* Interactive Google Map Frame */
     .map-wrap {
       width: 100%;
       display: flex;
@@ -612,7 +618,7 @@
     }
 
     /* ==========================================================================
-       10. FIXED MINIMAL DARK CHARCOAL FOOTER
+       10. FOOTER
        ========================================================================== */
     .site-footer {
       position: fixed;
@@ -661,7 +667,7 @@
     }
 
     /* ==========================================================================
-       11. REVEAL ANIMATION
+       11. MOTION
        ========================================================================== */
     .arch-reveal {
       opacity: 1;
@@ -669,12 +675,10 @@
       transition: transform 0.65s var(--ease-architectural);
     }
 
-    .arch-reveal.is-offset {
-      transform: translateY(16px);
-    }
+    .arch-reveal.is-offset { transform: translateY(16px); }
 
     /* ==========================================================================
-       12. RESPONSIVE BREAKPOINTS
+       12. RESPONSIVE
        ========================================================================== */
     @media (max-width: 960px) {
       .contact-grid {
@@ -690,14 +694,8 @@
         align-items: center;
       }
 
-      .desktop-nav,
-      .header-phone {
-        display: none;
-      }
-
-      .burger-btn {
-        display: flex;
-      }
+      .desktop-nav, .header-phone { display: none; }
+      .burger-btn { display: flex; }
 
       .arch-grid {
         grid-template-columns: 1fr;
@@ -774,6 +772,12 @@
 
     <!-- HERO -->
     <section id="top" class="snap-section hero-section" aria-label="Εισαγωγή">
+      
+      <!-- Background Video Effect -->
+      <div class="hero-bg">
+        <img src="ntalos2.jpg" alt="Εργαστήριο Επίπλων Νταλός" />
+      </div>
+
       <div class="container">
         <div class="hero-frame">
           <h1 class="hero-title">
@@ -866,7 +870,7 @@
 
   </main>
 
-  <!-- FIXED FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
@@ -878,17 +882,12 @@
     (function () {
       'use strict';
 
-      /* --------------------------------------------------------------
-         TYPEWRITER (letter by letter)
-         1) ΕΠΙΠΛΟ ΝΤΑΛΟΣ
-         2) then "Πάνω από μισός αιώνας εμπειρίας"
-         Starts after the loading screen finishes (~3.4s).
-         -------------------------------------------------------------- */
+      /* TYPEWRITER */
       var TITLE_TEXT = 'ΕΠΙΠΛΟ ΝΤΑΛΟΣ';
       var TAGLINE_TEXT = 'Πάνω από μισός αιώνας εμπειρίας';
-      var TITLE_SPEED = 70;   /* ms per letter for the title */
-      var TAGLINE_SPEED = 45; /* ms per letter for the tagline */
-      var START_DELAY = 3400; /* wait until loading screen ends */
+      var TITLE_SPEED = 70;
+      var TAGLINE_SPEED = 45;
+      var START_DELAY = 3400;
 
       var typeTitleEl = document.getElementById('typeTitle');
       var typeTaglineEl = document.getElementById('typeTagline');
@@ -916,9 +915,7 @@
 
       setTimeout(startTypewriter, START_DELAY);
 
-      /* --------------------------------------------------------------
-         LOADING SCREEN (simple & smooth)
-         -------------------------------------------------------------- */
+      /* LOADING SCREEN */
       var loadingScreen = document.getElementById('loadingScreen');
 
       function hideLoadingScreen() {
@@ -932,9 +929,7 @@
       }
       setTimeout(hideLoadingScreen, 3500);
 
-      /* --------------------------------------------------------------
-         REFERENCES
-         -------------------------------------------------------------- */
+      /* MENU, SCROLLSPY, LINKS & REVEAL ANIMATION */
       var burgerBtn = document.getElementById('burgerBtn');
       var mobileOverlay = document.getElementById('mobileOverlay');
       var scrollLinks = document.querySelectorAll('a[data-scroll]');
@@ -944,9 +939,6 @@
       var revealBlocks = document.querySelectorAll('.arch-reveal');
       var main = document.getElementById('snapMain');
 
-      /* --------------------------------------------------------------
-         MOBILE MENU
-         -------------------------------------------------------------- */
       function setMenuOpen(isOpen) {
         burgerBtn.setAttribute('aria-expanded', String(isOpen));
         burgerBtn.setAttribute('aria-label', isOpen ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
@@ -973,9 +965,6 @@
         }
       });
 
-      /* --------------------------------------------------------------
-         SCROLL SPY
-         -------------------------------------------------------------- */
       var anchorOffset = 0;
       function updateAnchorOffset() {
         anchorOffset = main.clientHeight * 0.3;
@@ -992,7 +981,6 @@
 
       function updateActiveSection() {
         if (!sections.length) return;
-
         var mainTop = main.getBoundingClientRect().top;
         var current = null;
         var minDistance = Infinity;
@@ -1000,16 +988,13 @@
         sections.forEach(function (section) {
           var rect = section.getBoundingClientRect();
           var distance = Math.abs((rect.top - mainTop) - anchorOffset);
-
           if (distance < minDistance) {
             minDistance = distance;
             current = section;
           }
         });
 
-        if (current) {
-          setActiveLink(current.id);
-        }
+        if (current) setActiveLink(current.id);
       }
 
       var ticking = false;
@@ -1027,9 +1012,6 @@
       main.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', updateAnchorOffset, { passive: true });
 
-      /* --------------------------------------------------------------
-         SMOOTH SNAP SCROLL LINKS
-         -------------------------------------------------------------- */
       scrollLinks.forEach(function (link) {
         link.addEventListener('click', function (event) {
           var href = link.getAttribute('href');
@@ -1039,23 +1021,14 @@
           if (!target) return;
 
           event.preventDefault();
+          if (burgerBtn.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
 
-          if (burgerBtn.getAttribute('aria-expanded') === 'true') {
-            setMenuOpen(false);
-          }
+          main.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
 
-          var targetTop = target.offsetTop;
-          main.scrollTo({ top: targetTop, behavior: 'smooth' });
-
-          try {
-            history.replaceState(null, '', href);
-          } catch (e) {}
+          try { history.replaceState(null, '', href); } catch (e) {}
         });
       });
 
-      /* --------------------------------------------------------------
-         REVEAL ANIMATION
-         -------------------------------------------------------------- */
       if ('IntersectionObserver' in window) {
         var motionObserver = new IntersectionObserver(
           function (entries, observer) {
@@ -1066,11 +1039,7 @@
               }
             });
           },
-          {
-            root: main,
-            rootMargin: '0px 0px -4% 0px',
-            threshold: 0.02
-          }
+          { root: main, rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
         );
 
         revealBlocks.forEach(function (block) {
