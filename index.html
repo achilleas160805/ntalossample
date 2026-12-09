@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ΕΠΙΠΛΟ ΝΤΑΛΟΣ</title>
 
-  <!-- Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/png" href="ntaloslogo1.png" />
   <link rel="shortcut icon" type="image/png" href="ntaloslogo1.png" />
   <link rel="apple-touch-icon" href="ntaloslogo1.png" />
 
-  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -136,22 +134,20 @@
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
-      scroll-padding-bottom: var(--footer-height);
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Κάθε ενότητα πιάνει ΟΛΗ την οθόνη (μείον το header) */
     .snap-section {
-      min-height: calc(100vh - var(--header-height));
-      min-height: calc(100dvh - var(--header-height));
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      padding-top: clamp(2rem, 5vw, 4rem);
-      padding-bottom: clamp(2rem, 5vw, 4rem);
       position: relative;
+      overflow: hidden;
     }
 
     .arch-grid {
@@ -161,6 +157,8 @@
       row-gap: 2.25rem;
       align-items: center;
       width: 100%;
+      padding-top: var(--header-height);
+      padding-bottom: clamp(2rem, 5vw, 4rem);
     }
 
     .section-head {
@@ -240,16 +238,12 @@
       transition: transform 0.35s var(--ease-architectural);
     }
 
-    .nav-link:hover,
-    .nav-link.is-active {
+    .nav-link:hover, .nav-link.is-active {
       color: var(--accent-brown);
       font-weight: 700;
     }
 
-    .nav-link:hover::after,
-    .nav-link.is-active::after {
-      transform: scaleX(1);
-    }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
 
     .header-right {
       justify-self: end;
@@ -300,13 +294,9 @@
     .burger-lines span:nth-child(2) { top: 6.25px; }
     .burger-lines span:nth-child(3) { top: 12.5px; }
 
-    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) {
-      transform: translateY(6.25px) rotate(45deg);
-    }
+    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
     .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(2) { opacity: 0; }
-    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) {
-      transform: translateY(-6.25px) rotate(-45deg);
-    }
+    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
 
     /* ==========================================================================
        5. MOBILE MENU
@@ -325,10 +315,7 @@
       transition: opacity 0.35s var(--ease-architectural), visibility 0.35s;
     }
 
-    .mobile-overlay.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .mobile-overlay.is-open { opacity: 1; visibility: visible; }
 
     .mobile-nav-list {
       display: flex;
@@ -343,11 +330,7 @@
       transition: opacity 0.4s var(--ease-architectural), transform 0.4s var(--ease-architectural);
     }
 
-    .mobile-overlay.is-open .mobile-nav-item {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .mobile-overlay.is-open .mobile-nav-item { opacity: 1; transform: translateY(0); }
     .mobile-overlay.is-open .mobile-nav-item:nth-child(1) { transition-delay: 0.06s; }
     .mobile-overlay.is-open .mobile-nav-item:nth-child(2) { transition-delay: 0.12s; }
     .mobile-overlay.is-open .mobile-nav-item:nth-child(3) { transition-delay: 0.18s; }
@@ -362,8 +345,7 @@
       transition: color 0.3s var(--ease-architectural), transform 0.3s var(--ease-architectural);
     }
 
-    .mobile-nav-link:hover,
-    .mobile-nav-link.is-active {
+    .mobile-nav-link:hover, .mobile-nav-link.is-active {
       color: var(--accent-brown);
       transform: translateX(8px);
     }
@@ -373,10 +355,12 @@
        ========================================================================== */
     .hero-section {
       background-color: var(--bg-white);
+      display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-end;
-      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: clamp(4rem, 10vh, 8rem);
     }
 
     .hero-bg {
@@ -411,12 +395,12 @@
 
     .hero-frame {
       width: 100%;
-      border-top: 1px solid rgba(220, 212, 198, 0.5);
-      padding-top: clamp(2rem, 4vw, 3.25rem);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      padding-top: 0;
+      border-top: none;
     }
 
     .hero-title {
@@ -433,11 +417,7 @@
       text-shadow: 0 4px 12px rgba(255,255,255,0.7);
     }
 
-    .typewriter-holder {
-      visibility: hidden;
-      display: block;
-      white-space: normal;
-    }
+    .typewriter-holder { visibility: hidden; display: block; white-space: normal; }
 
     .typewriter-text {
       position: absolute;
@@ -465,10 +445,9 @@
     }
 
     /* ==========================================================================
-       7. SECTIONS 1, 2, 3
+       7. SECTIONS 1, 3
        ========================================================================== */
     .section-who { background-color: var(--bg-beige); }
-
     .who-statement {
       font-size: clamp(1.05rem, 1.85vw, 1.5rem);
       font-weight: 300;
@@ -476,23 +455,9 @@
       color: var(--text-charcoal);
       max-width: 54ch;
     }
-
-    .who-statement strong {
-      font-weight: 600;
-      color: var(--accent-brown);
-    }
-
-    .section-works { background-color: var(--bg-white); }
-
-    .works-canvas {
-      width: 100%;
-      height: clamp(240px, 40vh, 420px);
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-    }
+    .who-statement strong { font-weight: 600; color: var(--accent-brown); }
 
     .section-contact { background-color: var(--bg-beige); }
-
     .contact-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -500,6 +465,7 @@
       row-gap: 3rem;
       align-items: center;
       width: 100%;
+      padding-top: var(--header-height);
     }
 
     .contact-list {
@@ -535,19 +501,10 @@
       word-break: break-word;
     }
 
-    .contact-value a {
-      font-weight: 600;
-      transition: color 0.3s var(--ease-architectural);
-    }
-
+    .contact-value a { font-weight: 600; transition: color 0.3s var(--ease-architectural); }
     .contact-value a:hover { color: var(--accent-brown); }
 
-    .map-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
+    .map-wrap { width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
 
     .map-frame {
       display: block;
@@ -568,10 +525,7 @@
       transition: filter 0.55s var(--ease-architectural);
     }
 
-    .map-frame:hover iframe,
-    .map-frame:focus-within iframe {
-      filter: grayscale(0%) sepia(0%) contrast(100%);
-    }
+    .map-frame:hover iframe, .map-frame:focus-within iframe { filter: grayscale(0%) sepia(0%) contrast(100%); }
 
     .map-link {
       align-self: flex-start;
@@ -585,16 +539,149 @@
       transition: color 0.3s var(--ease-architectural), border-color 0.3s var(--ease-architectural);
     }
 
-    .map-link:hover {
+    .map-link:hover { color: var(--text-charcoal); border-bottom-color: var(--text-charcoal); }
+
+    /* ==========================================================================
+       8. ΕΡΓΑ SECTION - LIVE CARDS & SLIDESHOW
+       ========================================================================== */
+    .section-works {
+      background-color: var(--bg-white);
+      align-items: stretch;
+      padding-top: var(--header-height);
+      padding-bottom: clamp(2rem, 5vh, 4rem);
+    }
+
+    .works-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      align-content: center;
+    }
+
+    /* Στήλη Αριστερά: Slideshow */
+    .works-slideshow-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .works-slideshow {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background-color: var(--text-charcoal);
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .works-slideshow img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+      transform: scale(1);
+    }
+
+    .works-slideshow img.active {
+      opacity: 1;
+      transform: scale(1.05); /* Αργό zoom κατά την εμφάνιση */
+    }
+
+    /* Placeholder για όταν δεν υπάρχουν φωτογραφίες */
+    .slideshow-placeholder {
+      color: var(--bg-beige);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+      pointer-events: none;
+    }
+    
+    .slideshow-placeholder svg {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    /* Στήλη Δεξιά: Κάρτες Υπηρεσιών */
+    .works-cards-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background-color: var(--bg-beige);
+      border: 1px solid transparent;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-architectural), background-color 0.4s, border-color 0.4s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Το hover effect της κάρτας */
+    .service-card:hover {
+      background-color: var(--bg-white);
+      border-color: var(--border-hairline);
+      transform: translateX(-8px); /* Σπρώχνει ελαφρώς αριστερά για να φαίνεται "ζωντανό" */
+    }
+
+    /* Η κάθετη καφέ γραμμή στα αριστερά */
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 3px;
+      background-color: var(--accent-brown);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s var(--ease-architectural);
+    }
+
+    .service-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .service-title {
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+      font-weight: 600;
       color: var(--text-charcoal);
-      border-bottom-color: var(--text-charcoal);
+      transition: color 0.3s;
+      line-height: 1.3;
+    }
+
+    .service-card:hover .service-title {
+      color: var(--accent-brown);
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
     }
 
     /* ==========================================================================
-       10. FOOTER (ΜΟΝΟ ΣΤΟ ΤΕΛΟΣ - ΜΕΣΑ ΣΤΟ SNAP MAIN)
+       10. FOOTER
        ========================================================================== */
     .site-footer {
-      position: relative; /* Αφαιρέθηκε το fixed */
+      position: relative;
       width: 100%;
       z-index: 900;
       min-height: var(--footer-height);
@@ -602,7 +689,7 @@
       color: var(--bg-white);
       display: flex;
       align-items: center;
-      scroll-snap-align: end; /* Κάνει snap στο τέλος */
+      scroll-snap-align: end;
     }
 
     .footer-inner {
@@ -635,78 +722,64 @@
       transition: color 0.3s var(--ease-architectural), border-color 0.3s var(--ease-architectural);
     }
 
-    .footer-top-link:hover {
-      color: var(--bg-white);
-      border-bottom-color: var(--bg-white);
-    }
+    .footer-top-link:hover { color: var(--bg-white); border-bottom-color: var(--bg-white); }
 
-    /* ==========================================================================
-       11. MOTION
-       ========================================================================== */
+    /* MOTION */
     .arch-reveal {
       opacity: 1;
       transform: translateY(0);
       transition: transform 0.65s var(--ease-architectural);
     }
-
     .arch-reveal.is-offset { transform: translateY(16px); }
 
     /* ==========================================================================
-       12. RESPONSIVE (FIXED FOR MOBILE)
+       12. RESPONSIVE
        ========================================================================== */
     @media (max-width: 960px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-        row-gap: 2rem;
-      }
+      .contact-grid { grid-template-columns: 1fr; row-gap: 2rem; }
+      .works-layout { grid-template-columns: 1fr; gap: 2rem; max-height: none; }
+      .works-slideshow-wrap { order: 2; } /* Το slideshow πάει κάτω στο κινητό */
+      .works-cards-wrap { order: 1; gap: 1rem; }
+      .service-card:hover { transform: translateY(-4px); } /* Στο κινητό σηκώνεται προς τα πάνω */
     }
 
     @media (max-width: 859px) {
-      .header-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
+      .header-inner { display: flex; justify-content: space-between; align-items: center; }
       .desktop-nav, .header-phone { display: none; }
       .burger-btn { display: flex; }
 
       .hero-section {
-        justify-content: flex-end; 
-        padding-bottom: 3rem; 
+        justify-content: flex-end;
+        padding-bottom: clamp(2rem, 8vh, 5rem);
       }
 
-      .hero-frame {
-        padding-top: 1.5rem;
-        border-top: none;
-      }
+      .hero-title { font-size: clamp(1.8rem, 8vw, 2.5rem); letter-spacing: 0.04em; }
 
-      .hero-title {
-        font-size: clamp(1.8rem, 8vw, 2.5rem);
-        letter-spacing: 0.04em;
-      }
-
-      .arch-grid {
+      .arch-grid, .contact-grid {
         grid-template-columns: 1fr;
         row-gap: 1.5rem;
         text-align: center;
+        padding-top: calc(var(--header-height) + 2rem);
       }
 
-      .contact-row {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-        text-align: center;
-      }
-
+      .contact-row { grid-template-columns: 1fr; gap: 0.35rem; text-align: center; }
       .contact-label { margin-top: 0.5rem; }
       .map-link { align-self: center; }
-
-      .snap-section {
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-      }
-
       .section-heading { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+      .section-works {
+        overflow-y: auto; /* Στο κινητό επιτρέπουμε scroll αν δεν χωράνε όλα */
+        align-items: flex-start;
+      }
+      .works-layout {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+        height: auto;
+      }
+      .service-card {
+        padding: 1.25rem 1.5rem;
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -768,13 +841,11 @@
 
     <!-- HERO -->
     <section id="top" class="snap-section hero-section" aria-label="Εισαγωγή">
-      
-      <!-- Background Video Effect -->
       <div class="hero-bg">
         <img src="ntalos2.jpg" alt="Εργαστήριο Επίπλων Νταλός" />
       </div>
 
-      <div class="container">
+      <div class="container" style="position:relative; z-index:10;">
         <div class="hero-frame">
           <h1 class="hero-title">
             <span class="typewriter-holder" aria-hidden="true">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</span>
@@ -800,13 +871,52 @@
       </div>
     </section>
 
-    <!-- ΕΡΓΑ -->
+    <!-- ΕΡΓΑ (LIVE CARDS & SLIDESHOW) -->
     <section id="erga" class="snap-section section-works" aria-labelledby="heading-works">
-      <div class="container arch-grid arch-reveal">
-        <div class="section-head">
-          <h2 id="heading-works" class="section-heading">Έργα</h2>
+      <div class="container works-layout arch-reveal">
+        
+        <!-- ΑΡΙΣΤΕΡΑ: SLIDESHOW -->
+        <div class="works-slideshow-wrap">
+          <div class="works-slideshow" id="worksSlideshow">
+            <!-- Placeholder (εμφανίζεται όταν δεν υπάρχουν εικόνες) -->
+            <div class="slideshow-placeholder" id="slideshowPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <br>Φωτογραφίες Έρχονται Σύντομα
+            </div>
+            
+            <!-- Εδώ θα μπουν οι εικόνες σου αργότερα -->
+            <!-- 
+            <img src="ergo1.jpg" alt="Έργο 1" class="active">
+            <img src="ergo2.jpg" alt="Έργο 2">
+            <img src="ergo3.jpg" alt="Έργο 3">
+            -->
+          </div>
         </div>
-        <div class="works-canvas" aria-hidden="true"></div>
+
+        <!-- ΔΕΞΙΑ: LIVE SERVICE CARDS -->
+        <div class="works-cards-wrap">
+          
+          <div class="service-card">
+            <h3 class="service-title">Έπιπλο Οικίας</h3>
+            <p class="service-desc">Γραφείου • Καταστημάτων</p>
+          </div>
+
+          <div class="service-card">
+            <h3 class="service-title">Πόρτα • Κουζίνα</h3>
+            <p class="service-desc">Ντουλάπα • Παιδικό</p>
+          </div>
+
+          <div class="service-card">
+            <h3 class="service-title">Μελέτη Χώρου</h3>
+            <p class="service-desc">Ειδικές Κατασκευές</p>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
@@ -864,7 +974,7 @@
       </div>
     </section>
 
-    <!-- FOOTER (ΜΟΝΟ ΕΔΩ ΚΑΤΩ ΚΑΤΩ ΣΤΟ ΤΕΛΟΣ) -->
+    <!-- FOOTER (ΜΟΝΟ ΣΤΟ ΤΕΛΟΣ) -->
     <footer class="site-footer" role="contentinfo">
       <div class="container footer-inner">
         <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
@@ -896,9 +1006,7 @@
             el.textContent = text.slice(0, i);
             i++;
             setTimeout(step, speed);
-          } else if (onDone) {
-            onDone();
-          }
+          } else if (onDone) { onDone(); }
         }
         step();
       }
@@ -908,12 +1016,10 @@
           typeText(typeTaglineEl, TAGLINE_TEXT, TAGLINE_SPEED);
         });
       }
-
       setTimeout(startTypewriter, START_DELAY);
 
       /* LOADING SCREEN */
       var loadingScreen = document.getElementById('loadingScreen');
-
       function hideLoadingScreen() {
         if (!loadingScreen) return;
         loadingScreen.classList.add('is-hidden');
@@ -1020,7 +1126,6 @@
           if (burgerBtn.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
 
           main.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
-
           try { history.replaceState(null, '', href); } catch (e) {}
         });
       });
@@ -1044,6 +1149,26 @@
             motionObserver.observe(block);
           }
         });
+      }
+
+      /* SLIDESHOW LOGIC (Αυτόματο παίξιμο αν βρεθούν εικόνες) */
+      var slideshowContainer = document.getElementById('worksSlideshow');
+      var images = slideshowContainer.querySelectorAll('img');
+      
+      if (images.length > 0) {
+        document.getElementById('slideshowPlaceholder').style.display = 'none';
+        var currentImg = 0;
+        
+        // Αν υπάρχουν πάνω από 1 εικόνες, ξεκινάει το slideshow
+        if (images.length > 1) {
+          setInterval(function() {
+            images[currentImg].classList.remove('active');
+            currentImg = (currentImg + 1) % images.length;
+            images[currentImg].classList.add('active');
+          }, 4000); // Αλλάζει κάθε 4 δευτερόλεπτα
+        } else {
+          images[0].classList.add('active');
+        }
       }
     })();
   </script>
