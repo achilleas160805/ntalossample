@@ -571,7 +571,7 @@
 
     .works-slideshow {
       width: 100%;
-      aspect-ratio: 1 / 1; /* ΑΛΛΑΓΗ: Από 4/3 σε 1/1 (τετράγωνο) για να φαίνεται περισσότερο ύψος από τις κάθετες φωτογραφίες */
+      aspect-ratio: 1 / 1; 
       background-color: var(--text-charcoal);
       border: 1px solid var(--border-hairline);
       position: relative;
@@ -584,6 +584,11 @@
       transform: translateZ(0);
     }
 
+    /* 
+     * ΔΙΟΡΘΩΣΗ: 
+     * 1. Το zoom γίνεται πλέον με το keyframe 'gentleZoom' το οποίο τρέχει συνεχόμενα.
+     * 2. Το transform στο hover/active έχει αφαιρεθεί για να μην "μαλώνει" με το animation.
+     */
     .works-slideshow img {
       position: absolute;
       top: 0; left: 0;
@@ -591,19 +596,25 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transition: opacity 1.5s ease-in-out, transform 8s linear;
+      transition: opacity 1.8s ease-in-out; /* Πιο αργό, πιο ομαλό fade */
       transform: scale(1);
       will-change: opacity, transform;
     }
 
-    /* ΑΛΛΑΓΗ: Στο 0% πάει τέρμα πάνω το κάδρο για να δείξει τα πάνω ντουλάπια */
     .works-slideshow img.pos-top {
       object-position: center 0%; 
     }
 
     .works-slideshow img.active {
       opacity: 1;
-      transform: scale(1.08);
+      /* Εδώ ξεκινάει το ατέρμονο zoom in-out */
+      animation: gentleZoom 6s ease-in-out infinite alternate; 
+    }
+
+    /* Νέο Keyframe για απόλυτα ομαλό zoom χωρίς κοψίματα */
+    @keyframes gentleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); } 
     }
 
     /* Placeholder (Κρύβεται αυτόματα με JS) */
