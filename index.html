@@ -579,16 +579,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
+      /* GPU acceleration */
       transform: translateZ(0);
     }
 
-    /* 
-     * ΔΙΟΡΘΩΣΗ: 
-     * 1. Το zoom γίνεται πλέον με το keyframe 'gentleZoom' το οποίο τρέχει συνεχόμενα.
-     * 2. Το transform στο hover/active έχει αφαιρεθεί για να μην "μαλώνει" με το animation.
-     */
+    /* ΑΦΑΙΡΕΘΗΚΕ ΤΕΛΕΙΩΣ ΤΟ ZOOM. ΜΟΝΟ ΑΠΛΟ, ΚΑΘΑΡΟ FADE. */
     .works-slideshow img {
       position: absolute;
       top: 0; left: 0;
@@ -596,9 +591,8 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transition: opacity 1.8s ease-in-out; /* Πιο αργό, πιο ομαλό fade */
-      transform: scale(1);
-      will-change: opacity, transform;
+      transition: opacity 1.5s ease-in-out; /* Ομαλό fade */
+      will-change: opacity;
     }
 
     .works-slideshow img.pos-top {
@@ -607,14 +601,6 @@
 
     .works-slideshow img.active {
       opacity: 1;
-      /* Εδώ ξεκινάει το ατέρμονο zoom in-out */
-      animation: gentleZoom 6s ease-in-out infinite alternate; 
-    }
-
-    /* Νέο Keyframe για απόλυτα ομαλό zoom χωρίς κοψίματα */
-    @keyframes gentleZoom {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.08); } 
     }
 
     /* Placeholder (Κρύβεται αυτόματα με JS) */
