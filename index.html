@@ -91,8 +91,6 @@
 
     /* ==========================================================================
        1b. LOADING SCREEN (SIMPLE & SMOOTH)
-       Logo renders immediately (no intro animation).
-       Beige bar loads in 3.4s, overlay fades out at 3.5s.
        ========================================================================== */
     .loading-screen {
       position: fixed;
@@ -409,7 +407,7 @@
     }
 
     /* ==========================================================================
-       6. HERO SECTION (#top) — FULLSCREEN
+       6. HERO SECTION (#top) — FULLSCREEN + TYPEWRITER
        ========================================================================== */
     .hero-section {
       background-color: var(--bg-white);
@@ -434,6 +432,22 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-charcoal);
+      position: relative;
+      white-space: nowrap;
+      min-height: 1.02em;
+    }
+
+    /* Invisible placeholder keeps the layout width reserved
+       so the title does not "jump" while typing. */
+    .typewriter-holder {
+      visibility: hidden;
+    }
+
+    .typewriter-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      white-space: nowrap;
     }
 
     .hero-rule {
@@ -450,6 +464,7 @@
       letter-spacing: 0.02em;
       color: var(--accent-brown);
       max-width: 48ch;
+      min-height: 1.7em;
     }
 
     /* ==========================================================================
@@ -761,9 +776,12 @@
     <section id="top" class="snap-section hero-section" aria-label="Εισαγωγή">
       <div class="container">
         <div class="hero-frame">
-          <h1 class="hero-title">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</h1>
+          <h1 class="hero-title">
+            <span class="typewriter-holder" aria-hidden="true">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</span>
+            <span class="typewriter-text" id="typeTitle"></span>
+          </h1>
           <div class="hero-rule" aria-hidden="true"></div>
-          <p class="hero-tagline">Πάνω από μισός αιώνας εμπειρίας</p>
+          <p class="hero-tagline" id="typeTagline" aria-label="Πάνω από μισός αιώνας εμπειρίας"></p>
         </div>
       </div>
     </section>
@@ -824,7 +842,6 @@
           </div>
         </div>
 
-        <!-- Interactive map (pan/zoom/scroll) + external link below -->
         <div class="map-wrap">
           <div class="map-frame">
             <iframe
@@ -862,6 +879,44 @@
       'use strict';
 
       /* --------------------------------------------------------------
+         TYPEWRITER (letter by letter)
+         1) ΕΠΙΠΛΟ ΝΤΑΛΟΣ
+         2) then "Πάνω από μισός αιώνας εμπειρίας"
+         Starts after the loading screen finishes (~3.4s).
+         -------------------------------------------------------------- */
+      var TITLE_TEXT = 'ΕΠΙΠΛΟ ΝΤΑΛΟΣ';
+      var TAGLINE_TEXT = 'Πάνω από μισός αιώνας εμπειρίας';
+      var TITLE_SPEED = 70;   /* ms per letter for the title */
+      var TAGLINE_SPEED = 45; /* ms per letter for the tagline */
+      var START_DELAY = 3400; /* wait until loading screen ends */
+
+      var typeTitleEl = document.getElementById('typeTitle');
+      var typeTaglineEl = document.getElementById('typeTagline');
+
+      function typeText(el, text, speed, onDone) {
+        if (!el) { if (onDone) onDone(); return; }
+        var i = 0;
+        function step() {
+          if (i <= text.length) {
+            el.textContent = text.slice(0, i);
+            i++;
+            setTimeout(step, speed);
+          } else if (onDone) {
+            onDone();
+          }
+        }
+        step();
+      }
+
+      function startTypewriter() {
+        typeText(typeTitleEl, TITLE_TEXT, TITLE_SPEED, function () {
+          typeText(typeTaglineEl, TAGLINE_TEXT, TAGLINE_SPEED);
+        });
+      }
+
+      setTimeout(startTypewriter, START_DELAY);
+
+      /* --------------------------------------------------------------
          LOADING SCREEN (simple & smooth)
          -------------------------------------------------------------- */
       var loadingScreen = document.getElementById('loadingScreen');
@@ -869,15 +924,12 @@
       function hideLoadingScreen() {
         if (!loadingScreen) return;
         loadingScreen.classList.add('is-hidden');
-        /* Remove after the 0.9s fade completes */
         setTimeout(function () {
           if (loadingScreen && loadingScreen.parentNode) {
             loadingScreen.parentNode.removeChild(loadingScreen);
           }
         }, 950);
       }
-
-      /* Start the timer right away so the logo doesn't "stick" */
       setTimeout(hideLoadingScreen, 3500);
 
       /* --------------------------------------------------------------
