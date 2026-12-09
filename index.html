@@ -15,7 +15,7 @@
 
   <style>
     /* ==========================================================================
-1. DESIGN TOKENS
+       1. DESIGN TOKENS
        ========================================================================== */
     :root {
       --bg-white: #FAF8F5;
@@ -34,7 +34,7 @@
     }
 
     /* ==========================================================================
-2. RESET & BASE
+       2. RESET & BASE
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -114,7 +114,7 @@
     }
 
     /* ==========================================================================
-3. LAYOUT & SNAP MAIN
+       3. LAYOUT & SNAP MAIN
        ========================================================================== */
     .container {
       width: 100%;
@@ -177,7 +177,7 @@
     }
 
     /* ==========================================================================
-4. HEADER
+       4. HEADER
        ========================================================================== */
     .site-header {
       position: fixed;
@@ -299,7 +299,7 @@
     .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
 
     /* ==========================================================================
-5. MOBILE MENU
+       5. MOBILE MENU
        ========================================================================== */
     .mobile-overlay {
       position: fixed;
@@ -351,7 +351,7 @@
     }
 
     /* ==========================================================================
-6. HERO SECTION
+       6. HERO SECTION
        ========================================================================== */
     .hero-section {
       background-color: var(--bg-white);
@@ -445,7 +445,7 @@
     }
 
     /* ==========================================================================
-7. SECTIONS 1, 3
+       7. SECTIONS 1, 3
        ========================================================================== */
     .section-who { background-color: var(--bg-beige); }
     .who-statement {
@@ -542,7 +542,7 @@
     .map-link:hover { color: var(--text-charcoal); border-bottom-color: var(--text-charcoal); }
 
     /* ==========================================================================
-8. ΕΡΓΑ SECTION - LIVE CARDS & SLIDESHOW
+       8. ΕΡΓΑ SECTION - LIVE CARDS & SLIDESHOW
        ========================================================================== */
     .section-works {
       background-color: var(--bg-white);
@@ -593,10 +593,9 @@
 
     .works-slideshow img.active {
       opacity: 1;
-      transform: scale(1.05); /* Αργό zoom κατά την εμφάνιση */
+      transform: scale(1.05);
     }
 
-    /* Placeholder για όταν δεν υπάρχουν φωτογραφίες */
     .slideshow-placeholder {
       color: var(--bg-beige);
       text-align: center;
@@ -623,6 +622,79 @@
       gap: 1.25rem;
     }
 
+    /* ΝΕΟ: Modal για το Zoom της κάρτας */
+    .card-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(22, 21, 20, 0.85); /* text-charcoal με διαφάνεια */
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-architectural), visibility 0.35s;
+      padding: var(--gutter);
+    }
+
+    .card-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .card-modal-content {
+      background-color: var(--bg-beige);
+      padding: clamp(2rem, 5vw, 4rem);
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      transform: scale(0.8);
+      transition: transform 0.4s var(--ease-architectural);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+      align-items: center;
+    }
+
+    .card-modal.is-open .card-modal-content {
+      transform: scale(1);
+    }
+
+    .card-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--text-charcoal);
+      cursor: pointer;
+      transition: color 0.3s;
+      background: none;
+      border: none;
+    }
+
+    .card-modal-close:hover {
+      color: var(--accent-brown);
+    }
+
+    .modal-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1.2;
+    }
+
+    .modal-desc {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--accent-brown);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
     .service-card {
       background-color: var(--bg-beige);
       border: 1px solid transparent;
@@ -636,14 +708,12 @@
       gap: 0.5rem;
     }
 
-    /* Το hover effect της κάρτας */
     .service-card:hover {
       background-color: var(--bg-white);
       border-color: var(--border-hairline);
-      transform: translateX(-8px); /* Σπρώχνει ελαφρώς αριστερά για να φαίνεται "ζωντανό" */
+      transform: translateX(-8px);
     }
 
-    /* Η κάθετη καφέ γραμμή στα αριστερά */
     .service-card::before {
       content: '';
       position: absolute;
@@ -678,7 +748,7 @@
     }
 
     /* ==========================================================================
-10. FOOTER
+       10. FOOTER
        ========================================================================== */
     .site-footer {
       position: relative;
@@ -733,14 +803,14 @@
     .arch-reveal.is-offset { transform: translateY(16px); }
 
     /* ==========================================================================
-12. RESPONSIVE
+       12. RESPONSIVE
        ========================================================================== */
     @media (max-width: 960px) {
       .contact-grid { grid-template-columns: 1fr; row-gap: 2rem; }
       .works-layout { grid-template-columns: 1fr; gap: 2rem; max-height: none; }
-      .works-slideshow-wrap { order: 2; } /* Το slideshow πάει κάτω στο κινητό */
+      .works-slideshow-wrap { order: 2; }
       .works-cards-wrap { order: 1; gap: 1rem; }
-      .service-card:hover { transform: translateY(-4px); } /* Στο κινητό σηκώνεται προς τα πάνω */
+      .service-card:hover { transform: translateY(-4px); }
     }
 
     @media (max-width: 859px) {
@@ -768,7 +838,7 @@
       .section-heading { font-size: clamp(1.5rem, 5vw, 2rem); }
 
       .section-works {
-        overflow-y: auto; /* Στο κινητό επιτρέπουμε scroll αν δεν χωράνε όλα */
+        overflow-y: auto;
         align-items: flex-start;
       }
       .works-layout {
@@ -878,7 +948,7 @@
         <!-- ΑΡΙΣΤΕΡΑ: SLIDESHOW -->
         <div class="works-slideshow-wrap">
           <div class="works-slideshow" id="worksSlideshow">
-            <!-- Placeholder (εμφανίζεται όταν δεν υπάρχουν εικόνες) -->
+            <!-- Placeholder -->
             <div class="slideshow-placeholder" id="slideshowPlaceholder">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -900,19 +970,16 @@
         <!-- ΔΕΞΙΑ: LIVE SERVICE CARDS -->
         <div class="works-cards-wrap">
           
-          <div class="service-card">
+          <div class="service-card" data-title="Έπιπλο Οικίας &amp; Επαγγελματικών Χώρων" data-desc="Ολοκληρωμένες λύσεις για κατοικίες, γραφεία και καταστήματα">
             <h3 class="service-title">Έπιπλο Οικίας &amp; Επαγγελματικών Χώρων</h3>
-            <p class="service-desc">Ολοκληρωμένες λύσεις για κατοικίες, γραφεία και καταστήματα</p>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-title="Κουζίνα, Ντουλάπα &amp; Πόρτα" data-desc="Κατασκευές εσωτερικού χώρου και παιδικού δωματίου">
             <h3 class="service-title">Κουζίνα, Ντουλάπα &amp; Πόρτα</h3>
-            <p class="service-desc">Κατασκευές εσωτερικού χώρου και παιδικού δωματίου</p>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-title="Μελέτη Χώρου &amp; Ειδικές Κατασκευές" data-desc="Εξατομικευμένες δημιουργίες υψηλής αισθητικής">
             <h3 class="service-title">Μελέτη Χώρου &amp; Ειδικές Κατασκευές</h3>
-            <p class="service-desc">Εξατομικευμένες δημιουργίες υψηλής αισθητικής</p>
           </div>
 
         </div>
@@ -983,6 +1050,15 @@
     </footer>
 
   </main>
+
+  <!-- MODAL ΓΙΑ ΤΟ ZOOM ΣΤΙΣ ΚΑΡΤΕΣ -->
+  <div class="card-modal" id="cardModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="card-modal-content">
+      <button class="card-modal-close" id="cardModalClose" aria-label="Κλείσιμο">&times;</button>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1151,7 +1227,7 @@
         });
       }
 
-      /* SLIDESHOW LOGIC (Αυτόματο παίξιμο αν βρεθούν εικόνες) */
+      /* SLIDESHOW LOGIC */
       var slideshowContainer = document.getElementById('worksSlideshow');
       var images = slideshowContainer.querySelectorAll('img');
       
@@ -1159,17 +1235,59 @@
         document.getElementById('slideshowPlaceholder').style.display = 'none';
         var currentImg = 0;
         
-        // Αν υπάρχουν πάνω από 1 εικόνες, ξεκινάει το slideshow
         if (images.length > 1) {
           setInterval(function() {
             images[currentImg].classList.remove('active');
             currentImg = (currentImg + 1) % images.length;
             images[currentImg].classList.add('active');
-          }, 4000); // Αλλάζει κάθε 4 δευτερόλεπτα
+          }, 4000);
         } else {
           images[0].classList.add('active');
         }
       }
+
+      /* MODAL LOGIC ΓΙΑ ΤΙΣ ΚΑΡΤΕΣ */
+      var cards = document.querySelectorAll('.service-card');
+      var cardModal = document.getElementById('cardModal');
+      var cardModalClose = document.getElementById('cardModalClose');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalDesc = document.getElementById('modalDesc');
+
+      function openCardModal(title, desc) {
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        cardModal.classList.add('is-open');
+        cardModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('menu-open'); // Σταματάει το scroll της σελίδας
+      }
+
+      function closeCardModal() {
+        cardModal.classList.remove('is-open');
+        cardModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      }
+
+      cards.forEach(function(card) {
+        card.addEventListener('click', function() {
+          var title = this.getAttribute('data-title');
+          var desc = this.getAttribute('data-desc');
+          openCardModal(title, desc);
+        });
+      });
+
+      cardModalClose.addEventListener('click', closeCardModal);
+      
+      cardModal.addEventListener('click', function(e) {
+        if (e.target === cardModal) {
+          closeCardModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && cardModal.classList.contains('is-open')) {
+          closeCardModal();
+        }
+      });
     })();
   </script>
 </body>
