@@ -129,10 +129,9 @@
       z-index: 10;
     }
 
-    /* 100dvh = 100% Δυναμικού Ύψους για να δουλεύει σωστά και στα κινητά (Chrome/Safari) */
     main {
       height: 100vh;
-      height: 100dvh; 
+      height: 100dvh;
       overflow-y: auto;
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
@@ -141,7 +140,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Αφαιρέσαμε το κάτω border που δημιουργούσε την καφέ γραμμή σε όλο το μήκος */
+    /* Κάθε ενότητα πιάνει ΟΛΗ την οθόνη (μείον το header) */
     .snap-section {
       min-height: calc(100vh - var(--header-height));
       min-height: calc(100dvh - var(--header-height));
@@ -376,7 +375,7 @@
       background-color: var(--bg-white);
       flex-direction: column;
       align-items: stretch;
-      justify-content: flex-end; /* Στο κάτω μέρος */
+      justify-content: flex-end;
       overflow: hidden;
     }
 
@@ -592,17 +591,18 @@
     }
 
     /* ==========================================================================
-       10. FOOTER (Μόνο στο τέλος)
+       10. FOOTER (ΜΟΝΟ ΣΤΟ ΤΕΛΟΣ - ΜΕΣΑ ΣΤΟ SNAP MAIN)
        ========================================================================== */
     .site-footer {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
+      position: relative; /* Αφαιρέθηκε το fixed */
+      width: 100%;
       z-index: 900;
-      height: var(--footer-height);
+      min-height: var(--footer-height);
       background-color: var(--text-charcoal);
       color: var(--bg-white);
       display: flex;
       align-items: center;
+      scroll-snap-align: end; /* Κάνει snap στο τέλος */
     }
 
     .footer-inner {
@@ -612,6 +612,8 @@
       gap: 1.5rem;
       flex-wrap: wrap;
       width: 100%;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
     }
 
     .footer-copy {
@@ -669,7 +671,6 @@
       .desktop-nav, .header-phone { display: none; }
       .burger-btn { display: flex; }
 
-      /* Κρατάμε το hero στο κάτω μέρος (justify-content: flex-end) αντί για center */
       .hero-section {
         justify-content: flex-end; 
         padding-bottom: 3rem; 
@@ -863,15 +864,15 @@
       </div>
     </section>
 
-  </main>
+    <!-- FOOTER (ΜΟΝΟ ΕΔΩ ΚΑΤΩ ΚΑΤΩ ΣΤΟ ΤΕΛΟΣ) -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
+        <a href="#top" class="footer-top-link" data-scroll>Επιστροφή στην κορυφή</a>
+      </div>
+    </footer>
 
-  <!-- FOOTER -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
-      <a href="#top" class="footer-top-link" data-scroll>Επιστροφή στην κορυφή</a>
-    </div>
-  </footer>
+  </main>
 
   <script>
     (function () {
