@@ -30,6 +30,7 @@
       --font-main: 'Geologica', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
       --header-height: 72px;
+      --footer-height: 64px;
       --gutter: clamp(1.5rem, 5vw, 5rem);
       --max-width: 1320px;
     }
@@ -49,11 +50,12 @@
 
     html {
       font-size: 16px;
-      scroll-behavior: smooth;
       background-color: var(--bg-white);
       color: var(--text-charcoal);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
@@ -62,7 +64,8 @@
       line-height: 1.7;
       background-color: var(--bg-white);
       color: var(--text-charcoal);
-      overflow-x: hidden;
+      height: 100%;
+      overflow: hidden;
     }
 
     body.menu-open {
@@ -87,8 +90,9 @@
     }
 
     /* ==========================================================================
-       1b. LOADING SCREEN (BROWN + LOGO + BEIGE PROGRESS LINE, FADE 3-4s)
-       Logo appears instantly, smaller size, no intro animation.
+       1b. LOADING SCREEN (SIMPLE & SMOOTH)
+       Logo renders immediately (no intro animation).
+       Beige bar loads in 3.4s, overlay fades out at 3.5s.
        ========================================================================== */
     .loading-screen {
       position: fixed;
@@ -101,14 +105,11 @@
       gap: clamp(1.5rem, 3vw, 2.25rem);
       background-color: var(--accent-brown);
       opacity: 1;
-      visibility: visible;
-      transition: opacity 1.1s var(--ease-architectural), visibility 1.1s;
-      will-change: opacity;
+      transition: opacity 0.9s var(--ease-architectural);
     }
 
     .loading-screen.is-hidden {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
     }
 
@@ -116,11 +117,8 @@
       width: clamp(130px, 18vw, 240px);
       height: auto;
       display: block;
-      opacity: 1;
-      transform: none;
     }
 
-    /* Beige progress line */
     .loading-bar {
       position: relative;
       width: clamp(140px, 22vw, 260px);
@@ -140,16 +138,12 @@
     }
 
     @keyframes loadingFill {
-      0% {
-        width: 0%;
-      }
-      100% {
-        width: 100%;
-      }
+      0% { width: 0%; }
+      100% { width: 100%; }
     }
 
     /* ==========================================================================
-       3. LAYOUT CONTAINER & COHESIVE TWO-COLUMN ARCHITECTURAL GRID
+       3. LAYOUT CONTAINER & SNAP SCROLL MAIN
        ========================================================================== */
     .container {
       width: 100%;
@@ -160,11 +154,34 @@
       padding-right: var(--gutter);
     }
 
-    .arch-section {
-      padding-top: clamp(4.75rem, 9.5vw, 8.5rem);
-      padding-bottom: clamp(4.75rem, 9.5vw, 8.5rem);
+    main {
+      height: 100vh;
+      height: 100svh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height);
+      scroll-padding-bottom: var(--footer-height);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .snap-section {
+      min-height: calc(100vh - var(--header-height) - var(--footer-height));
+      min-height: calc(100svh - var(--header-height) - var(--footer-height));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding-top: clamp(2rem, 5vw, 4rem);
+      padding-bottom: clamp(2rem, 5vw, 4rem);
       border-bottom: 1px solid var(--border-hairline);
-      scroll-margin-top: var(--header-height);
+      position: relative;
+    }
+
+    .snap-section:last-of-type {
+      border-bottom: none;
     }
 
     .arch-grid {
@@ -173,6 +190,7 @@
       column-gap: clamp(2.5rem, 6vw, 6.5rem);
       row-gap: 2.25rem;
       align-items: center;
+      width: 100%;
     }
 
     .section-head {
@@ -227,7 +245,6 @@
       color: var(--accent-brown);
     }
 
-    /* Desktop Center Navigation */
     .desktop-nav {
       justify-self: center;
       display: flex;
@@ -270,7 +287,6 @@
       transform: scaleX(1);
     }
 
-    /* Desktop Far Right Phone (Both landline + mobile) */
     .header-right {
       justify-self: end;
       display: flex;
@@ -291,7 +307,6 @@
       color: var(--accent-brown);
     }
 
-    /* Mobile 3-Line CSS Hamburger Button (< 860px) */
     .burger-btn {
       display: none;
       width: 44px;
@@ -319,32 +334,22 @@
       transition: transform 0.38s var(--ease-architectural), opacity 0.25s ease;
     }
 
-    .burger-lines span:nth-child(1) {
-      top: 0;
-    }
-
-    .burger-lines span:nth-child(2) {
-      top: 6.25px;
-    }
-
-    .burger-lines span:nth-child(3) {
-      top: 12.5px;
-    }
+    .burger-lines span:nth-child(1) { top: 0; }
+    .burger-lines span:nth-child(2) { top: 6.25px; }
+    .burger-lines span:nth-child(3) { top: 12.5px; }
 
     .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) {
       transform: translateY(6.25px) rotate(45deg);
     }
-
     .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(2) {
       opacity: 0;
     }
-
     .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) {
       transform: translateY(-6.25px) rotate(-45deg);
     }
 
     /* ==========================================================================
-       5. MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU (< 860px)
+       5. MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU
        ========================================================================== */
     .mobile-overlay {
       position: fixed;
@@ -383,17 +388,9 @@
       transform: translateY(0);
     }
 
-    .mobile-overlay.is-open .mobile-nav-item:nth-child(1) {
-      transition-delay: 0.06s;
-    }
-
-    .mobile-overlay.is-open .mobile-nav-item:nth-child(2) {
-      transition-delay: 0.12s;
-    }
-
-    .mobile-overlay.is-open .mobile-nav-item:nth-child(3) {
-      transition-delay: 0.18s;
-    }
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(1) { transition-delay: 0.06s; }
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(2) { transition-delay: 0.12s; }
+    .mobile-overlay.is-open .mobile-nav-item:nth-child(3) { transition-delay: 0.18s; }
 
     .mobile-nav-link {
       display: block;
@@ -412,30 +409,22 @@
     }
 
     /* ==========================================================================
-       6. OPENING / HERO SECTION (#top)
+       6. HERO SECTION (#top) — FULLSCREEN
        ========================================================================== */
     .hero-section {
-      min-height: 52vh;
-      display: flex;
-      align-items: flex-end;
-      padding-top: calc(var(--header-height) + clamp(5rem, 11vw, 8.5rem));
-      padding-bottom: clamp(4rem, 8vw, 6.5rem);
       background-color: var(--bg-white);
-      border-bottom: 1px solid var(--border-hairline);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
     }
 
     .hero-frame {
       width: 100%;
       border-top: 1px solid var(--border-hairline);
       padding-top: clamp(2rem, 4vw, 3.25rem);
-      display: grid;
-      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
-      column-gap: clamp(2.5rem, 6vw, 6.5rem);
-      align-items: end;
-    }
-
-    .hero-title-wrap {
-      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .hero-title {
@@ -454,8 +443,17 @@
       margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
+    .hero-tagline {
+      margin-top: clamp(1.25rem, 2.5vw, 1.85rem);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--accent-brown);
+      max-width: 48ch;
+    }
+
     /* ==========================================================================
-       7. SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ (#poioi-eimaste)
+       7. SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ
        ========================================================================== */
     .section-who {
       background-color: var(--bg-beige);
@@ -475,7 +473,7 @@
     }
 
     /* ==========================================================================
-       8. SECTION 2 — ΕΡΓΑ (#erga) — INTENTIONAL ARCHITECTURAL GALLERY CANVAS
+       8. SECTION 2 — ΕΡΓΑ
        ========================================================================== */
     .section-works {
       background-color: var(--bg-white);
@@ -483,17 +481,16 @@
 
     .works-canvas {
       width: 100%;
-      height: 260px;
+      height: clamp(240px, 40vh, 420px);
       background-color: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
     }
 
     /* ==========================================================================
-       9. SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ (#epikoinonia)
+       9. SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ
        ========================================================================== */
     .section-contact {
       background-color: var(--bg-beige);
-      border-bottom: none;
     }
 
     .contact-grid {
@@ -502,6 +499,7 @@
       column-gap: clamp(2.5rem, 5.5vw, 5.5rem);
       row-gap: 3rem;
       align-items: center;
+      width: 100%;
     }
 
     .contact-list {
@@ -548,16 +546,23 @@
       color: var(--accent-brown);
     }
 
-    /* Embedded Google Map Frame (Clickable -> opens Google Maps) */
+    /* Interactive Google Map Frame */
+    .map-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
     .map-frame {
       display: block;
       width: 100%;
-      height: 380px;
+      height: clamp(260px, 45vh, 380px);
       border: 1px solid var(--border-hairline);
       background-color: var(--bg-canvas);
       overflow: hidden;
       position: relative;
-      cursor: pointer;
+      overscroll-behavior: contain;
     }
 
     .map-frame iframe {
@@ -565,9 +570,8 @@
       width: 100%;
       height: 100%;
       border: 0;
-      filter: grayscale(65%) sepia(18%) contrast(96%);
+      filter: grayscale(35%) sepia(8%) contrast(98%);
       transition: filter 0.55s var(--ease-architectural);
-      pointer-events: none;
     }
 
     .map-frame:hover iframe,
@@ -575,14 +579,37 @@
       filter: grayscale(0%) sepia(0%) contrast(100%);
     }
 
+    .map-link {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-brown);
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--accent-brown);
+      transition: color 0.3s var(--ease-architectural), border-color 0.3s var(--ease-architectural);
+    }
+
+    .map-link:hover {
+      color: var(--text-charcoal);
+      border-bottom-color: var(--text-charcoal);
+    }
+
     /* ==========================================================================
-       10. MINIMAL DARK CHARCOAL FOOTER
+       10. FIXED MINIMAL DARK CHARCOAL FOOTER
        ========================================================================== */
     .site-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      height: var(--footer-height);
       background-color: var(--text-charcoal);
       color: var(--bg-white);
-      padding-top: 2.15rem;
-      padding-bottom: 2.15rem;
+      display: flex;
+      align-items: center;
     }
 
     .footer-inner {
@@ -591,6 +618,7 @@
       justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
+      width: 100%;
     }
 
     .footer-copy {
@@ -618,7 +646,7 @@
     }
 
     /* ==========================================================================
-       11. NON-BLOCKING HARDWARE-ACCELERATED MOTION (ALWAYS VISIBLE)
+       11. REVEAL ANIMATION
        ========================================================================== */
     .arch-reveal {
       opacity: 1;
@@ -636,7 +664,7 @@
     @media (max-width: 960px) {
       .contact-grid {
         grid-template-columns: 1fr;
-        row-gap: 2.75rem;
+        row-gap: 2rem;
       }
     }
 
@@ -656,14 +684,9 @@
         display: flex;
       }
 
-      .hero-section {
-        min-height: 44vh;
-      }
-
-      .hero-frame,
       .arch-grid {
         grid-template-columns: 1fr;
-        row-gap: 1.75rem;
+        row-gap: 1.5rem;
       }
 
       .contact-row {
@@ -671,31 +694,24 @@
         gap: 0.35rem;
       }
 
-      .map-frame {
-        height: 320px;
+      .snap-section {
+        padding-top: clamp(1.5rem, 4vw, 2.5rem);
+        padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
       }
     }
   </style>
 </head>
 <body id="top">
 
-  <!-- ========================================================================
-       LOADING SCREEN (BROWN + LOGO + BEIGE PROGRESS LINE, FADE 3-4s)
-       ======================================================================== -->
+  <!-- LOADING SCREEN -->
   <div class="loading-screen" id="loadingScreen" aria-hidden="true">
-    <img
-      src="ntaloslogo1.png"
-      alt="ΕΠΙΠΛΟ ΝΤΑΛΟΣ"
-      class="loading-logo"
-    />
+    <img src="ntaloslogo1.png" alt="ΕΠΙΠΛΟ ΝΤΑΛΟΣ" class="loading-logo" />
     <div class="loading-bar" aria-hidden="true">
       <div class="loading-bar-fill"></div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       FIXED TOP HEADER BAR (72px)
-       ======================================================================== -->
+  <!-- HEADER -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="#top" class="brand-link" data-scroll>ΕΠΙΠΛΟ ΝΤΑΛΟΣ</a>
@@ -707,19 +723,10 @@
       </nav>
 
       <div class="header-right">
-        <!-- Phone Appearance 1 of 2 (Desktop Header): landline + mobile -->
         <a href="tel:+302392401271" class="header-phone">2392401271</a>
         <a href="tel:+306993986928" class="header-phone">6993986928</a>
 
-        <!-- Mobile 3-Line CSS Hamburger Button (< 860px) -->
-        <button
-          type="button"
-          class="burger-btn"
-          id="burgerBtn"
-          aria-expanded="false"
-          aria-controls="mobileOverlay"
-          aria-label="Άνοιγμα μενού"
-        >
+        <button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="mobileOverlay" aria-label="Άνοιγμα μενού">
           <span class="burger-lines" aria-hidden="true">
             <span></span>
             <span></span>
@@ -730,9 +737,7 @@
     </div>
   </header>
 
-  <!-- ========================================================================
-       MOBILE FULL-SCREEN EDITORIAL OVERLAY MENU
-       ======================================================================== -->
+  <!-- MOBILE MENU -->
   <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
     <div class="container">
       <ul class="mobile-nav-list">
@@ -749,30 +754,26 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MAIN SINGLE-PAGE FLOW
-       ======================================================================== -->
-  <main>
+  <!-- SNAP SCROLL MAIN -->
+  <main id="snapMain">
 
-    <!-- OPENING / HERO -->
-    <section class="hero-section" aria-label="Εισαγωγή">
+    <!-- HERO -->
+    <section id="top" class="snap-section hero-section" aria-label="Εισαγωγή">
       <div class="container">
         <div class="hero-frame">
-          <div class="hero-title-wrap">
-            <h1 class="hero-title">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</h1>
-            <div class="hero-rule" aria-hidden="true"></div>
-          </div>
+          <h1 class="hero-title">ΕΠΙΠΛΟ ΝΤΑΛΟΣ</h1>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <p class="hero-tagline">Πάνω από μισός αιώνας εμπειρίας</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1 — ΠΟΙΟΙ ΕΙΜΑΣΤΕ -->
-    <section id="poioi-eimaste" class="arch-section section-who" aria-labelledby="heading-who">
+    <!-- ΠΟΙΟΙ ΕΙΜΑΣΤΕ -->
+    <section id="poioi-eimaste" class="snap-section section-who" aria-labelledby="heading-who">
       <div class="container arch-grid arch-reveal">
         <div class="section-head">
           <h2 id="heading-who" class="section-heading">Ποιοι Είμαστε</h2>
         </div>
-
         <div>
           <p class="who-statement">
             Η εταιρεία, με έδρα τα <strong>ανατολικά προάστια της Θεσσαλονίκης</strong>, είναι <strong>οικογενειακή</strong> και δίνει το παρόν στον χώρο του επίπλου από τη <strong>δεκαετία του 1960</strong>. Στόχος μας η χρήση <strong>εκλεκτών υλικών</strong> και η <strong>επιμέλεια</strong> που απαιτείται για ένα <strong>πολυτελές και καθαρό αποτέλεσμα</strong>.
@@ -781,19 +782,18 @@
       </div>
     </section>
 
-    <!-- SECTION 2 — ΕΡΓΑ -->
-    <section id="erga" class="arch-section section-works" aria-labelledby="heading-works">
+    <!-- ΕΡΓΑ -->
+    <section id="erga" class="snap-section section-works" aria-labelledby="heading-works">
       <div class="container arch-grid arch-reveal">
         <div class="section-head">
           <h2 id="heading-works" class="section-heading">Έργα</h2>
         </div>
-
         <div class="works-canvas" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- SECTION 3 — ΕΠΙΚΟΙΝΩΝΙΑ -->
-    <section id="epikoinonia" class="arch-section section-contact" aria-labelledby="heading-contact">
+    <!-- ΕΠΙΚΟΙΝΩΝΙΑ -->
+    <section id="epikoinonia" class="snap-section section-contact" aria-labelledby="heading-contact">
       <div class="container contact-grid arch-reveal">
         <div>
           <div class="section-head">
@@ -802,48 +802,21 @@
 
           <div class="contact-list">
             <div class="contact-row">
-              <span class="contact-label">Διεύθυνση</span>
-              <p class="contact-value">
-                <a
-                  href="https://www.google.com/maps/place/%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82/@40.5540298,22.9987244,17z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <strong>1ο χλμ. Επανομής - Νέας Ηράκλειας, Επανομή 575 00</strong>
-                </a>
-              </p>
-            </div>
-
-            <!-- Phone Appearance 2 of 2 (Contact Section) -->
-            <div class="contact-row">
               <span class="contact-label">Τηλέφωνο</span>
-              <p class="contact-value">
-                <a href="tel:+302392401271"><strong>2392401271</strong></a>
-              </p>
+              <p class="contact-value"><a href="tel:+302392401271"><strong>2392401271</strong></a></p>
             </div>
-
             <div class="contact-row">
               <span class="contact-label">Κινητό</span>
-              <p class="contact-value">
-                <a href="tel:+306993986928"><strong>6993986928</strong></a>
-              </p>
+              <p class="contact-value"><a href="tel:+306993986928"><strong>6993986928</strong></a></p>
             </div>
-
             <div class="contact-row">
               <span class="contact-label">E-mail</span>
-              <p class="contact-value">
-                <a href="mailto:epiplontalos@gmail.com"><strong>epiplontalos@gmail.com</strong></a>
-              </p>
+              <p class="contact-value"><a href="mailto:epiplontalos@gmail.com"><strong>epiplontalos@gmail.com</strong></a></p>
             </div>
-
             <div class="contact-row">
               <span class="contact-label">Facebook</span>
               <p class="contact-value">
-                <a
-                  href="https://www.facebook.com/epiplontalos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://www.facebook.com/epiplontalos" target="_blank" rel="noopener noreferrer">
                   <strong>facebook.com/epiplontalos</strong>
                 </a>
               </p>
@@ -851,28 +824,32 @@
           </div>
         </div>
 
-        <a
-          class="map-frame"
-          href="https://www.google.com/maps/place/%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82/@40.5540298,22.9987244,17z"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Άνοιγμα τοποθεσίας Έπιπλο Νταλός στο Google Maps"
-        >
-          <iframe
-            title="Χάρτης τοποθεσίας Έπιπλο Νταλός"
-            src="https://www.google.com/maps?q=%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82+%CE%95%CF%80%CE%B1%CE%BD%CE%BF%CE%BC%CE%AE&z=17&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </a>
+        <!-- Interactive map (pan/zoom/scroll) + external link below -->
+        <div class="map-wrap">
+          <div class="map-frame">
+            <iframe
+              title="Χάρτης τοποθεσίας Έπιπλο Νταλός"
+              src="https://www.google.com/maps?q=%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82+%CE%95%CF%80%CE%B1%CE%BD%CE%BF%CE%BC%CE%AE&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <a
+            class="map-link"
+            href="https://www.google.com/maps/place/%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%BF+%CE%9D%CF%84%CE%B1%CE%BB%CF%8C%CF%82/@40.5540298,22.9987244,17z"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Άνοιγμα στο Google Maps
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ========================================================================
-       MINIMAL DARK CHARCOAL FOOTER
-       ======================================================================== -->
+  <!-- FIXED FOOTER -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <p class="footer-copy">© ΕΠΙΠΛΟ ΝΤΑΛΟΣ</p>
@@ -880,40 +857,44 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       LIGHTWEIGHT INTERACTION & SYNCED SCROLL-SPY SCRIPT
-       ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
       /* --------------------------------------------------------------
-         LOADING SCREEN (brown + logo + beige progress line)
-         Logo appears instantly. Soft fade after ~3.5s, synced with
-         the 3.4s bar animation.
+         LOADING SCREEN (simple & smooth)
          -------------------------------------------------------------- */
       var loadingScreen = document.getElementById('loadingScreen');
 
       function hideLoadingScreen() {
         if (!loadingScreen) return;
         loadingScreen.classList.add('is-hidden');
+        /* Remove after the 0.9s fade completes */
         setTimeout(function () {
           if (loadingScreen && loadingScreen.parentNode) {
             loadingScreen.parentNode.removeChild(loadingScreen);
           }
-        }, 1200);
+        }, 950);
       }
 
+      /* Start the timer right away so the logo doesn't "stick" */
       setTimeout(hideLoadingScreen, 3500);
 
+      /* --------------------------------------------------------------
+         REFERENCES
+         -------------------------------------------------------------- */
       var burgerBtn = document.getElementById('burgerBtn');
       var mobileOverlay = document.getElementById('mobileOverlay');
       var scrollLinks = document.querySelectorAll('a[data-scroll]');
       var desktopLinks = document.querySelectorAll('.desktop-nav .nav-link');
       var mobileLinks = document.querySelectorAll('.mobile-nav-link');
-      var sections = document.querySelectorAll('.arch-section');
+      var sections = document.querySelectorAll('.snap-section');
       var revealBlocks = document.querySelectorAll('.arch-reveal');
+      var main = document.getElementById('snapMain');
 
+      /* --------------------------------------------------------------
+         MOBILE MENU
+         -------------------------------------------------------------- */
       function setMenuOpen(isOpen) {
         burgerBtn.setAttribute('aria-expanded', String(isOpen));
         burgerBtn.setAttribute('aria-label', isOpen ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
@@ -941,12 +922,11 @@
       });
 
       /* --------------------------------------------------------------
-         SCROLL SPY (synchronized both scroll directions)
+         SCROLL SPY
          -------------------------------------------------------------- */
       var anchorOffset = 0;
-
       function updateAnchorOffset() {
-        anchorOffset = window.innerHeight * 0.3;
+        anchorOffset = main.clientHeight * 0.3;
       }
 
       function setActiveLink(sectionId) {
@@ -961,12 +941,13 @@
       function updateActiveSection() {
         if (!sections.length) return;
 
+        var mainTop = main.getBoundingClientRect().top;
         var current = null;
         var minDistance = Infinity;
 
         sections.forEach(function (section) {
           var rect = section.getBoundingClientRect();
-          var distance = Math.abs(rect.top - anchorOffset);
+          var distance = Math.abs((rect.top - mainTop) - anchorOffset);
 
           if (distance < minDistance) {
             minDistance = distance;
@@ -980,7 +961,6 @@
       }
 
       var ticking = false;
-
       function onScroll() {
         if (ticking) return;
         ticking = true;
@@ -992,11 +972,11 @@
 
       updateAnchorOffset();
       updateActiveSection();
-      window.addEventListener('scroll', onScroll, { passive: true });
+      main.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', updateAnchorOffset, { passive: true });
 
       /* --------------------------------------------------------------
-         SMOOTH SCROLL LINKS
+         SMOOTH SNAP SCROLL LINKS
          -------------------------------------------------------------- */
       scrollLinks.forEach(function (link) {
         link.addEventListener('click', function (event) {
@@ -1012,11 +992,8 @@
             setMenuOpen(false);
           }
 
-          if (href === '#top') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          var targetTop = target.offsetTop;
+          main.scrollTo({ top: targetTop, behavior: 'smooth' });
 
           try {
             history.replaceState(null, '', href);
@@ -1038,6 +1015,7 @@
             });
           },
           {
+            root: main,
             rootMargin: '0px 0px -4% 0px',
             threshold: 0.02
           }
