@@ -579,11 +579,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      /* GPU acceleration */
       transform: translateZ(0);
     }
 
-    /* ΑΦΑΙΡΕΘΗΚΕ ΤΕΛΕΙΩΣ ΤΟ ZOOM. ΜΟΝΟ ΑΠΛΟ, ΚΑΘΑΡΟ FADE. */
     .works-slideshow img {
       position: absolute;
       top: 0; left: 0;
@@ -591,7 +589,7 @@
       object-fit: cover;
       object-position: center;
       opacity: 0;
-      transition: opacity 1.5s ease-in-out; /* Ομαλό fade */
+      transition: opacity 1.5s ease-in-out;
       will-change: opacity;
     }
 
@@ -805,7 +803,7 @@
     .arch-reveal.is-offset { transform: translateY(16px); }
 
     /* ==========================================================================
-       12. RESPONSIVE
+       12. RESPONSIVE (MOBILE BUG FIXES)
        ========================================================================== */
     @media (max-width: 960px) {
       .contact-grid { grid-template-columns: 1fr; row-gap: 2rem; }
@@ -816,6 +814,26 @@
     }
 
     @media (max-width: 859px) {
+      /* ΔΙΟΡΘΩΣΗ: Απενεργοποιούμε το snap scroll στο κινητό για να μην "κολλάει" και να μην πατάνε τα sections το ένα πάνω στο άλλο */
+      main {
+        scroll-snap-type: none;
+        height: auto;
+        overflow-y: visible;
+      }
+
+      html, body {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .snap-section {
+        height: auto;
+        min-height: 100dvh;
+        scroll-snap-align: none;
+        overflow: visible;
+      }
+
       .header-inner { display: flex; justify-content: space-between; align-items: center; }
       .desktop-nav, .header-phone { display: none; }
       .burger-btn { display: flex; }
@@ -840,11 +858,12 @@
       .section-heading { font-size: clamp(1.5rem, 5vw, 2rem); }
 
       .section-works {
-        overflow-y: auto;
-        align-items: flex-start;
+        overflow: visible;
+        align-items: center;
+        padding-top: 0;
       }
       .works-layout {
-        padding-top: 1rem;
+        padding-top: 2rem;
         padding-bottom: 2rem;
         height: auto;
       }
@@ -1146,7 +1165,12 @@
 
       var anchorOffset = 0;
       function updateAnchorOffset() {
-        anchorOffset = main.clientHeight * 0.3;
+        // Διόρθωση για κινητό: αν το main δεν κάνει scroll, μετράμε το window
+        if (window.innerWidth < 860) {
+          anchorOffset = window.innerHeight * 0.3;
+        } else {
+          anchorOffset = main.clientHeight * 0.3;
+        }
       }
 
       function setActiveLink(sectionId) {
@@ -1160,7 +1184,9 @@
 
       function updateActiveSection() {
         if (!sections.length) return;
-        var mainTop = main.getBoundingClientRect().top;
+        
+        // Διόρθωση για κινητό: Υπολογισμός με βάση το window αντί για το main
+        var mainTop = (window.innerWidth < 860) ? 0 : main.getBoundingClientRect().top;
         var current = null;
         var minDistance = Infinity;
 
@@ -1188,8 +1214,15 @@
 
       updateAnchorOffset();
       updateActiveSection();
+      
+      // Διόρθωση: Ακούμε το scroll και στο main (desktop) και στο window (mobile)
       main.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', updateAnchorOffset, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      
+      window.addEventListener('resize', function() {
+        updateAnchorOffset();
+        updateActiveSection();
+      }, { passive: true });
 
       scrollLinks.forEach(function (link) {
         link.addEventListener('click', function (event) {
@@ -1202,7 +1235,14 @@
           event.preventDefault();
           if (burgerBtn.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
 
-          main.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+          // Διόρθωση: Στο κινητό κάνουμε scroll στο window, στο desktop στο main
+          if (window.innerWidth < 860) {
+            var targetPosition = target.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          } else {
+            main.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+          }
+          
           try { history.replaceState(null, '', href); } catch (e) {}
         });
       });
@@ -1217,7 +1257,7 @@
               }
             });
           },
-          { root: main, rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
+          { root: (window.innerWidth < 860) ? null : main, rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
         );
 
         revealBlocks.forEach(function (block) {
